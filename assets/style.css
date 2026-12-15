@@ -153,7 +153,7 @@ p { text-wrap: pretty; }
 .hero-text { order: -1; }
 .lede { font-size: 17px; line-height: 1.6; color: var(--silk-2); max-width: 34rem; }
 .lede + .lede { margin-top: 16px; }
-.hero-title { margin-top: 14px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 500; color: var(--silk-2); }
+.hero-title { margin-top: 14px; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; font-weight: 500; color: var(--silk-2); }
 
 /* The 1602 module: its own green board, mounted on ours */
 .lcd-figure { margin: 0; }
@@ -223,10 +223,15 @@ p { text-wrap: pretty; }
 .ticks li { position: relative; padding-left: 22px; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 9px; height: 9px; border-radius: 1px; background: var(--gold); }
 
-.feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; }
+/* The feature: a debugger capture across the top, then the story and its bench note side by side */
+.feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px 48px; }
 .feature h3 { font-size: clamp(30px, 3.2vw, 40px); }
-.feature-media { margin: 0; }
-.feature-media img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
+.feature-media { grid-column: 1 / -1; margin: 0; }
+.feature-media img { width: 100%; border-radius: 2px; outline: 1.5px solid var(--outline); outline-offset: 5px; }
+.feature-media figcaption { margin-top: 16px; }
+.feature > .probe { margin-top: 0; align-self: start; }
+.probe figure { margin: 18px 0 0; }
+.probe img { width: 100%; max-width: 550px; border-radius: 2px; }
 
 /* The bench note: a probe on test point TP1 */
 .probe { position: relative; margin-top: 32px; padding: 22px 0 20px; border-block: 1.5px dashed var(--outline); }
@@ -249,22 +254,51 @@ mark { background: none; color: var(--gold-hi); }
 }
 @keyframes idle { 50% { background-image: url("img/pengbit-b.png"); } }
 
-/* From the bench: a sideways strip of real build photos */
-.bench { margin-top: 72px; }
-.bench-strip {
-  display: flex; gap: 16px; overflow-x: auto; padding-bottom: 16px;
-  scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--trace) transparent;
+/* ---------- Skills: each group is an IC soldered to the board ---------- */
+.ics {
+  --tin: #a59eb0; --ic-gap: 72px;
+  --leads: linear-gradient(transparent 32%, var(--tin) 32% 68%, transparent 68%) 0 0 / 9px 18px round;
+  /* chips in the first column tap the bus through pin 1; the media queries below pick them */
+  --tap-l: calc(var(--gutter) * -0.5); --tap-w: calc(var(--gutter) * 0.5);
+  --tap-bg: linear-gradient(transparent 32%, var(--tin) 32% 68%, transparent 68%) 100% 0 / 9px 18px no-repeat round,
+            linear-gradient(var(--trace), var(--trace)) 0 7px / calc(100% - 4px) 4px no-repeat;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px var(--ic-gap); padding-top: 24px;
 }
-.bench-strip li { flex: none; scroll-snap-align: start; }
-.bench-strip figure { margin: 0; display: table; }  /* table + table-caption keeps each caption as wide as its photo */
-.bench-strip img { height: 300px; width: auto; border-radius: 2px; outline: 1.5px solid var(--outline); outline-offset: 5px; margin: 7px; }
-.bench-strip figcaption { display: table-caption; caption-side: bottom; padding: 10px 7px 0; font-size: 14px; line-height: 1.45; color: var(--silk-3); }
+.ic {
+  grid-column: span 4; position: relative; padding: 30px 28px 28px; border-radius: 4px;
+  background: radial-gradient(circle at 16px 16px, #0b090e 0 4px, transparent 4.5px), #1c1823;
+  box-shadow: 0 16px 30px rgba(16, 6, 28, 0.5), 0 2px 4px rgba(16, 6, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+/* Gull-wing leads down both sides, rounded to a whole number of pins */
+.ic::before, .ic::after { content: ""; position: absolute; top: 22px; bottom: 22px; width: 9px; }
+.ic::before { left: var(--l, -9px); width: var(--w, 9px); background: var(--bg, var(--leads)); }
+.ic::after { right: -9px; background: var(--leads); }
+.ic-ref { position: absolute; top: -28px; left: 2px; }
+.ic h3 { font-size: 21px; line-height: 1.2; letter-spacing: -0.01em; }
+.ic-list { display: grid; gap: 14px; margin-top: 18px; }
+.ic-list li { display: grid; gap: 2px; }
+.ic-list b { font-weight: 600; }
+.ic-list span { font-size: 14px; line-height: 1.45; color: var(--silk-3); }
 
-/* Skills are a bill of materials; the status rows share its rules */
-.bom th, .bom td { width: auto; padding: 16px 24px 16px 0; }
-.bom thead th { padding-block: 12px; font-size: 14px; color: var(--silk-3); font-weight: 600; }
-.bom tbody th { width: 20%; color: var(--silk-3); }
-.bom td:last-child { width: 36%; color: var(--silk-2); }
+.ic-c { grid-column: span 7; }
+.ic-bus { grid-column: span 5; }
+.ic-c h3 { display: flex; align-items: flex-end; gap: 20px; }
+.ic-mark { font-size: 128px; line-height: 0.74; font-weight: 700; letter-spacing: -0.04em; }
+.ic-role { font-size: 28px; line-height: 1; letter-spacing: -0.015em; }
+.ic-note { margin-top: 20px; max-width: 30rem; color: var(--silk-2); }
+.ic .ic-also { display: flex; flex-wrap: wrap; gap: 10px 40px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+
+/* U1 drives U2 on two nets, pins 3 and 5 */
+.nets { position: absolute; top: 22px; left: calc(100% + 9px); width: calc(var(--ic-gap) - 18px); }
+.nets span { position: absolute; left: 0; right: 0; padding-bottom: 6px; text-align: center; font: 600 11px/1 var(--font); letter-spacing: 0.04em; color: var(--silk-3); }
+.nets span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; background: var(--trace); }
+.nets span:first-child { top: calc(2.5 * 18px - 17px); }
+.nets span:last-child { top: calc(4.5 * 18px - 17px); }
+@media (min-width: 1101px) { .ics > :is(:nth-child(1), :nth-child(3)) { --l: var(--tap-l); --w: var(--tap-w); --bg: var(--tap-bg); } }
+@media (min-width: 681px) and (max-width: 1100px) { .ics > :is(:nth-child(1), :nth-child(2), :nth-child(4)) { --l: var(--tap-l); --w: var(--tap-w); --bg: var(--tap-bg); } }
+@media (max-width: 680px) { .ics > .ic { --l: var(--tap-l); --w: var(--tap-w); --bg: var(--tap-bg); } }
+
+/* The status rows in Outside the lab */
 .status { border-top: 1.5px solid var(--outline); }
 .status > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .status dt { color: var(--silk-3); }
@@ -316,8 +350,9 @@ mark { background: none; color: var(--gold-hi); }
 /* ---------- Background ---------- */
 /* Courses are parts on the board: solid outline once taken, dashed while still to be fitted */
 .course-label { margin-top: 18px; font-size: 14px; color: var(--silk-3); }
-.courses { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.courses li { padding: 5px 10px 4px; border: 1.5px solid var(--outline); border-radius: 4px; font-size: 14px; line-height: 1.4; }
+.courses, .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tags { margin-top: 16px; }
+.courses li, .tags li { padding: 5px 10px 4px; border: 1.5px solid var(--outline); border-radius: 4px; font-size: 14px; line-height: 1.4; }
 .courses-next li { border-style: dashed; color: var(--silk-2); }
 .timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 
@@ -336,7 +371,12 @@ mark { background: none; color: var(--gold-hi); }
   transition: background-color 160ms var(--ease);
 }
 .fingers a:hover { background: var(--gold-hi); }
-.marking { padding-bottom: 26px; padding-right: 32px; font-size: 13px; color: var(--silk-3); }
+/* Board marking: a silkscreen box with the board's name, revision and sheet */
+.marking { display: flex; margin: 0 32px 26px 0; border: 1.5px solid var(--outline); border-radius: 2px; font-size: 13px; line-height: 1.3; }
+.marking div { padding: 7px 14px 6px; }
+.marking div + div { border-left: 1px solid var(--outline); }
+.marking dt { font-size: 11px; color: var(--silk-3); }
+.marking dd { margin: 0; white-space: nowrap; color: var(--silk-2); }
 
 /* ---------- Project write-up page ---------- */
 .page-head { padding-top: 72px; max-width: 50rem; }
@@ -357,6 +397,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--silk-3); }
 .doc p { margin-top: 16px; color: var(--silk-2); }
 .doc figure { margin: 32px 0 0; }
 .doc figure img { max-width: 420px; }
+.doc figure.wide img { max-width: 100%; }
 .after-list { font-size: 15px; color: var(--silk-3) !important; }
 .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .shots figure { margin: 0; }
@@ -375,11 +416,17 @@ code { font: 0.92em ui-monospace, "Cascadia Mono", Consolas, monospace; padding:
   .header { flex-wrap: wrap; gap: 12px 20px; }
   .header .btn { margin-left: auto; }
   .header-pins { order: 3; width: 100%; margin-left: 0; flex-wrap: wrap; gap: 10px 28px; }
+  .ics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ics > .ic { grid-column: auto; }
+  .ics > .ic-c { grid-column: 1 / -1; }
+  .nets { display: none; }
 }
 @media (max-width: 960px) {
   .hero-grid, .feature, .parts, .about-split, .timeline { grid-template-columns: minmax(0, 1fr); }
   .lcd-figure { max-width: 560px; }
-  .feature-media img { aspect-ratio: 4 / 3; }
+  .edge { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .marking { order: -1; margin: 0; }
+  .edge > .ref { position: static; margin-bottom: -8px; }
   .about { grid-template-columns: minmax(0, 1fr); }
   .parts > .part:last-child::after, .timeline > .part:last-child::after { left: calc(var(--gutter) * -0.5 - 1.5px); width: calc(var(--gutter) * 0.5 + 1.5px); }
 }
@@ -399,7 +446,7 @@ code { font: 0.92em ui-monospace, "Cascadia Mono", Consolas, monospace; padding:
   .hero h1 { font-size: clamp(36px, 11vw, 56px); }
   .hero-title { margin-top: 10px; font-size: 19px; }
   .lede + .lede { margin-top: 12px; }
-  .lede { font-size: 16px; }
+  .lede { font-size: 16px; line-height: 1.55; }
   .hero-text .actions { margin-top: 20px; }
   .hero-grid { gap: 40px; margin-top: 20px; }
   .section { padding-top: 88px; }
@@ -407,16 +454,14 @@ code { font: 0.92em ui-monospace, "Cascadia Mono", Consolas, monospace; padding:
   .part { padding: 24px 20px; }
   .feature { gap: 24px; }
   .status > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .bom thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .bom tr { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  .bom th, .bom td, .bom tbody th, .bom td:last-child { width: auto; padding: 0; border: 0; }
-  .bom td:last-child:not(:empty)::before { content: "Used on: "; color: var(--silk-3); }
+  .ics { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
+  .ic { padding: 28px 20px 24px; }
+  .ic-mark { font-size: 104px; }
+  .ic-role { font-size: 22px; }
   .faves { grid-template-columns: repeat(2, 1fr); }
-  .bench-strip img { height: 220px; }
   .contact { padding: 88px 0 72px; }
-  .edge { flex-direction: column; align-items: stretch; gap: 16px; }
-  .edge { padding-right: var(--gutter); }
-  .marking { order: -1; padding: 0; }
+  .edge { align-items: stretch; padding-right: var(--gutter); }
+  .marking { align-self: flex-start; }
   .fingers { gap: 6px; }
   .fingers a { flex: 1; width: auto; height: 72px; padding-bottom: 12px; font-size: 13px; }
   .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
