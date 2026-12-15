@@ -314,6 +314,11 @@ mark { background: none; color: var(--gold-hi); }
 .loaded .spotify-fallback { visibility: hidden; }
 
 /* ---------- Background ---------- */
+/* Courses are parts on the board: solid outline once taken, dashed while still to be fitted */
+.course-label { margin-top: 18px; font-size: 14px; color: var(--silk-3); }
+.courses { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.courses li { padding: 5px 10px 4px; border: 1.5px solid var(--outline); border-radius: 4px; font-size: 14px; line-height: 1.4; }
+.courses-next li { border-style: dashed; color: var(--silk-2); }
 .timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 
 /* ---------- Contact, then J2: the gold edge connector ---------- */
