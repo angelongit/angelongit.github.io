@@ -254,26 +254,19 @@ h3 { font-size: 22px; line-height: 1.25; font-weight: 500; }
 .portrait-photo { width: 220px; aspect-ratio: 4 / 5; }
 .portrait-pixel { width: 112px; aspect-ratio: 1; image-rendering: pixelated; }
 
-/* A game status window */
+/* Quick facts card */
 .status {
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px;
-  padding: 28px; border-radius: 12px;
-  background: linear-gradient(180deg, #2a1d3d, #1a1227);
-  border: 4px double #e6dff0;
+  padding: 28px; border-radius: 16px;
+  background: linear-gradient(180deg, #221932, #17111f);
+  border: 1px solid var(--line-strong);
 }
 .status-rows { margin: 0; display: grid; gap: 16px; align-content: start; }
-.status-rows div { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: baseline; }
-.status-rows dt { font: 11px/1.4 var(--pixel); color: var(--accent-ink); }
+.status-rows div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: baseline; }
+.status-rows dt { font-size: 14px; color: var(--accent-ink); }
 .status-rows dd { margin: 0; }
-.status-label { font: 11px/1.4 var(--pixel); color: var(--accent-ink); margin-bottom: 12px; }
-.menu li { position: relative; padding: 4px 0 4px 24px; cursor: default; outline: none; }
-.menu li::before {
-  content: ""; position: absolute; left: 2px; top: 50%; translate: 0 -50%;
-  width: 10px; height: 12px; background: var(--text);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-  opacity: 0; transition: opacity 120ms var(--ease);
-}
-.menu li:hover::before, .menu li:focus-visible::before { opacity: 1; }
+.status-label { font-size: 14px; color: var(--accent-ink); margin-bottom: 8px; }
+.menu { display: grid; gap: 4px; }
 
 .about-split { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; margin-top: 64px; }
 .sub-head { font-size: 20px; margin-bottom: 16px; }
