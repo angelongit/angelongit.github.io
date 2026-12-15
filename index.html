@@ -4,283 +4,284 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Angel Lopez | Embedded hardware, firmware and test</title>
-  <meta name="description" content="Angel Lopez studies Electronic Systems Engineering Technology at Texas A&M and builds embedded hardware. Looking for a Summer 2027 internship in Dallas-Fort Worth.">
-  <meta name="theme-color" content="#0b0a0f">
-  <script>document.documentElement.classList.add('booting', 'js')</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <meta name="description" content="Angel Lopez studies Electronic Systems Engineering Technology at Texas A&M and builds embedded hardware. Looking for a summer 2027 internship in Dallas-Fort Worth.">
+  <meta name="theme-color" content="#121015">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preload" href="assets/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <!-- Intro screen. Plays on every visit; any key, click or tap skips it. -->
-  <div class="boot" id="boot" aria-hidden="true">
-    <div class="boot-inner">
-      <p class="boot-title">ANGEL LOPEZ</p>
-      <p class="boot-sub">EMBEDDED HARDWARE</p>
-      <div class="boot-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="boot-status" id="boot-status">LOADING</p>
-    </div>
-    <p class="boot-skip">PRESS ANY KEY</p>
-  </div>
-
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top">Angel Lopez<span class="cursor" aria-hidden="true"></span></a>
-      <nav class="nav-links" aria-label="Main">
+  <div class="board">
+    <span class="hole hole-tl" aria-hidden="true"></span><span class="hole hole-tr" aria-hidden="true"></span>
+    <span class="hole hole-bl" aria-hidden="true"></span><span class="hole hole-br" aria-hidden="true"></span>
+    <span class="fid fid-1" aria-hidden="true"></span><span class="fid fid-2" aria-hidden="true"></span>
+
+    <header class="header">
+      <a class="brand" href="#top">Angel Lopez</a>
+      <nav class="header-pins" aria-label="Main">
+        <span class="ref" aria-hidden="true">J1</span>
         <a href="#projects">Projects</a>
-        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">Outside the lab</a>
         <a href="#background">Background</a>
-        <a href="#contact">Contact</a>
       </nav>
-      <a class="btn btn-sm" href="Angel_Lopez_Resume.pdf">Resume</a>
-    </div>
-  </header>
+      <a class="btn btn-gold btn-sm" href="Angel_Lopez_Resume.pdf">Resume</a>
+    </header>
 
-  <main id="main">
-    <section class="hero wrap" id="top">
-      <div class="hero-text">
+    <main id="main" class="bus">
+      <section class="hero" id="top">
         <h1>Hi, I'm Angel</h1>
-        <p class="lede">I'm an Electronic Systems Engineering Technology student at Texas A&amp;M who works between hardware and firmware. I've written a keypad lock box entirely in ARM assembly, built a motor speed controller out of flip-flops on an FPGA, and I check what I build against measured data.</p>
-        <p class="lede">Outside the lab I lift, run, play soccer and watch Arsenal. I build PCs, read, and I'm always hunting for new music. Right now I'm looking for a Summer 2027 internship in hardware, firmware or test in Dallas&#8209;Fort Worth.</p>
-        <ul class="chips">
-          <li>Fort Worth, TX</li>
-          <li>Texas A&amp;M, class of 2028</li>
-          <li>English and Spanish</li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projects">See my projects</a>
-          <a class="btn" href="mailto:angelflop24@gmail.com">Email me</a>
-        </div>
-      </div>
 
-      <figure class="lcd-figure">
-        <div class="lcd" id="lcd-module" role="img" aria-label="A 16 by 2 character LCD reading: Hi, I'm Angel. ESET at TAMU, class of 2028.">
-          <div class="lcd-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="lcd-bezel">
-            <div class="lcd-glass" id="lcd" data-line1="HI, I'M ANGEL" data-line2="ESET @ TAMU '28"></div>
-          </div>
-          <span class="lcd-silk" aria-hidden="true">1602A</span>
-        </div>
-        <figcaption>The same kind of 16x2 display I drove from ARM assembly in VaultLink. Type to write on it, or tap it to cycle through VaultLink's screens</figcaption>
-      </figure>
-    </section>
-
-    <section class="section wrap" id="projects">
-      <div class="section-head">
-        <h2>Projects</h2>
-        <p>Two course builds I can walk you through line by line, and one hackathon build</p>
-      </div>
-
-      <article class="feature">
-        <figure class="feature-media">
-          <img src="assets/img/vaultlink-pin.jpg" width="900" height="1200" alt="VaultLink on the bench at night: an STM32 Nucleo board with red status lights, a nest of jumper wires, and a blue 16x2 LCD reading PIN with a blinking cursor." loading="lazy">
-        </figure>
-        <div class="feature-body">
-          <p class="meta">ESET 349, Microcontroller Architecture · Fall 2026</p>
-          <h3>VaultLink <span class="tag">Complete</span></h3>
-          <p>A keypad lock box on an STM32F401RE, written entirely in ARM assembly and demoed working in the lab on December 3, 2026.</p>
-          <ul class="ticks">
-            <li>Owner and user PINs, an owner menu to add and delete users, and a lockout after 3 wrong PINs</li>
-            <li>16x2 LCD driver written as assembly subroutines, a servo latch on TIM3 PWM, a buzzer on TIM2 and auto re-lock timed by SysTick</li>
-            <li>Phone alerts for every unlock, lock and lockout through an ESP-01 over USART1. The lock still works with Wi-Fi down</li>
-            <li>58 design decisions logged with the reasoning behind each one</li>
-          </ul>
-          <div class="note">
-            <p class="note-label">Bench note</p>
-            <p>The 30 s lockout measured 40 s on the board. Each delay-loop pass cost 4 cycles, not the 3 I assumed, because a taken branch refills the Cortex-M4 pipeline. I recalibrated to 250 ns per count and measured 30 s.</p>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="vaultlink.html">Read the write-up</a>
-            <a class="btn" href="https://github.com/angelongit/VaultLink">Code on GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="cards">
-        <article class="card">
-          <figure class="card-media">
-            <img src="assets/img/pwm-steps.svg" width="720" height="470" alt="Seven square waves, one per speed step, with the high part of each period growing from 0 to 90 percent in 15 percent steps." loading="lazy">
+        <div class="hero-grid">
+          <figure class="lcd-figure">
+            <div class="lcd" id="lcd-module" role="img" aria-label="A 16 by 2 character LCD reading: Angel Lopez. ESET at TAMU, class of 2028.">
+              <span class="ref lcd-ref" aria-hidden="true">LCD1</span>
+              <div class="lcd-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="lcd-bezel">
+                <div class="lcd-glass" id="lcd" data-line1="ANGEL LOPEZ" data-line2="ESET @ TAMU '28"></div>
+              </div>
+              <span class="lcd-silk" aria-hidden="true">1602A</span>
+            </div>
+            <figcaption>
+              <span class="led" aria-hidden="true"><i></i><span class="ref">D1 PWR</span></span>
+              Same kind of 16x2 LCD I drove in ARM assembly for VaultLink. Type on it, or tap it to flip through the lock's screens
+            </figcaption>
           </figure>
-          <p class="meta">ESET 219, Digital Electronics · April 2026</p>
-          <h3>PWM motor controller on an FPGA</h3>
-          <p>A DC motor speed controller built from flip-flops, counters and comparators, with no microcontroller, on an Intel DE10-Lite.</p>
-          <ul class="ticks">
-            <li>7-state one-hot Moore machine stepping from 0 to 90% duty in 15% steps on 2 pushbuttons</li>
-            <li>PWM from 74161 counters and 7485 comparators driving an H-bridge, checked in Quartus simulation first</li>
+
+          <div class="hero-text">
+            <p class="lede">I'm studying Electronic Systems Engineering Technology at Texas A&amp;M. In fall 2026 I wrote a keypad lock box entirely in ARM assembly, and before that I built a motor speed controller out of flip-flops on an FPGA. When the board doesn't do what my math said it would, I measure it and find out why.</p>
+            <p class="lede">Outside the lab I lift, run, play soccer and watch Arsenal. Right now I'm looking for a summer 2027 internship in hardware, firmware or test in Dallas&#8209;Fort Worth.</p>
+            <ol class="fab-notes">
+              <li>Based in Fort Worth, TX</li>
+              <li>Texas A&amp;M, class of 2028</li>
+              <li>I speak English and Spanish</li>
+            </ol>
+            <div class="actions">
+              <a class="btn btn-gold" href="mailto:angelflop24@gmail.com">Email me</a>
+              <a class="btn" href="#projects">See my projects</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <p>Two class projects and one hackathon build. Ask me about any part of the class ones</p>
+        </div>
+
+        <article class="part feature">
+          <figure class="feature-media">
+            <img src="assets/img/vaultlink-pin.jpg" width="900" height="1200" alt="VaultLink on the bench at night: an STM32 Nucleo board with red status lights, a nest of jumper wires, and a blue 16x2 LCD reading PIN with a blinking cursor." loading="lazy">
+          </figure>
+          <div class="feature-body">
+            <h3>VaultLink</h3>
+            <p class="meta">ESET 349, Microcontroller Architecture, fall 2026. Complete</p>
+            <p>A keypad lock box I wrote entirely in ARM assembly on an STM32F401RE. I demoed it working in the lab on December 3, 2026.</p>
+            <ul class="ticks">
+              <li>Owner and user PINs, an owner menu to add and delete users, and a lockout after 3 wrong PINs</li>
+              <li>16x2 LCD driver written as assembly subroutines, a servo latch on TIM3 PWM, a buzzer on TIM2 and auto re-lock timed by SysTick</li>
+              <li>Phone alerts for every unlock, lock and lockout through an ESP-01 over USART1. The lock still works with Wi-Fi down</li>
+              <li>I logged 58 design decisions and why I made each one</li>
+            </ul>
+            <div class="probe">
+              <span class="tp" aria-hidden="true">TP1</span>
+              <p class="probe-label">Bench note</p>
+              <p>My 30 s lockout took 40 s on the real board. <mark>Each pass through the delay loop cost 4 cycles, not the 3 I'd assumed,</mark> because a taken branch refills the Cortex-M4 pipeline. I recalibrated to 250 ns per count and it measured about 30 s.</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn-gold" href="vaultlink.html">Read the write-up</a>
+              <a class="btn" href="https://github.com/angelongit/VaultLink">Code on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="parts">
+          <article class="part">
+            <figure class="part-media">
+              <img src="assets/img/pwm-steps.svg" width="720" height="470" alt="Seven square waves, one per speed step, with the high part of each period growing from 0 to 90 percent in 15 percent steps." loading="lazy">
+            </figure>
+            <h3>PWM motor controller on an FPGA</h3>
+            <p class="meta">ESET 219, Digital Electronics, April 2026</p>
+            <p>A DC motor speed controller I built on an Intel DE10-Lite out of flip-flops, counters and comparators, with no microcontroller.</p>
+            <ul class="ticks">
+              <li>7-state one-hot Moore machine stepping from 0 to 90% duty in 15% steps on 2 pushbuttons</li>
+              <li>PWM from 74161 counters and 7485 comparators driving an H-bridge, checked in Quartus simulation first</li>
+            </ul>
+          </article>
+
+          <article class="part">
+            <div class="part-media sprite-stage">
+              <span class="sprite" role="img" aria-label="Pengbit, a 32 by 32 pixel penguin, in its Sprinter form"></span>
+            </div>
+            <h3>Pengbit</h3>
+            <p class="meta">tidalByte 26 hackathon, Texas A&amp;M, November 2026</p>
+            <p>A pixel penguin that grows when you move and shivers when you sit too long. It reads a phone's accelerometer and a webcam posture check. We built it as a team over the hackathon weekend, with the code written in Claude Code. I worked out the mechanics: how moving, long sitting streaks and posture change the pet.</p>
+            <div class="actions">
+              <a class="btn" href="https://github.com/angelongit/pengbit">Code on GitHub</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="bench">
+          <h3 class="sub-head">VaultLink on the bench</h3>
+          <p class="sub-copy">Photos from building and debugging VaultLink. Scroll sideways for more</p>
+          <ul class="bench-strip">
+            <li><figure><img src="assets/img/bench-enter-pi.jpg" width="420" height="560" alt="The breadboarded LCD reading ENTER PI, with the last characters missing." loading="lazy"><figcaption>"ENTER PIN:" came out as "ENTER PI", the first sign of dead LCD columns</figcaption></figure></li>
+            <li><figure><img src="assets/img/bench-full-contrast.jpg" width="420" height="560" alt="The LCD at full contrast with every character cell lit except two columns." loading="lazy"><figcaption>Contrast all the way up: every cell lights except columns 10 and 11</figcaption></figure></li>
+            <li><figure><img src="assets/img/bench-delete-flow.jpg" width="1600" height="568" alt="Four close-ups of the LCD reading PIN and DELETE, PIN and ADD USER, NO USERS, and DENIED." loading="lazy"><figcaption>Testing the owner menu: delete, add, no users left and denied</figcaption></figure></li>
+            <li><figure><img src="assets/img/bench-owner-menu.jpg" width="720" height="694" alt="Two photos of the lock: the LCD reading PIN and OPEN, then the owner menu reading C plus, D minus, B Away." loading="lazy"><figcaption>Opening the owner menu with B, straight from the open screen</figcaption></figure></li>
+            <li><figure><img src="assets/img/bench-lockout-log.jpg" width="550" height="572" alt="A Keil memory log with timestamps down the left side and the PIN buffer bytes changing on each line." loading="lazy"><figcaption>Keil's memory log with timestamps. I used it to time the lockout before I recalibrated</figcaption></figure></li>
           </ul>
-        </article>
+        </div>
+      </section>
 
-        <article class="card card-pengbit">
-          <div class="card-media sprite-stage">
-            <span class="sprite" role="img" aria-label="Pengbit, a 32 by 32 pixel penguin, in its Sprinter form"></span>
-          </div>
-          <p class="meta">tidalByte 26 hackathon · Texas A&amp;M · November 2026</p>
-          <h3>Pengbit <span class="tag tag-quiet">Hackathon</span></h3>
-          <p>A pixel penguin that grows when you move and shivers when you sit too long, fed by a phone's accelerometer and a webcam posture check. Built by a team over a hackathon weekend, with the code written in Claude Code. My part was the mechanics: how movement, long sitting streaks and posture change the pet.</p>
-          <div class="actions">
-            <a class="btn" href="https://github.com/angelongit/pengbit">Code on GitHub</a>
-          </div>
-        </article>
-      </div>
+      <section class="section" id="skills">
+        <div class="section-head">
+          <h2>Skills</h2>
+          <p>Tools and parts I've used myself</p>
+        </div>
+        <table class="bom">
+          <thead><tr><th scope="col">Group</th><th scope="col">Parts</th><th scope="col">Used on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Languages</th><td>C, Python, ARM assembly, Arduino</td><td>ARM assembly: VaultLink. C: Embedded Systems Development course</td></tr>
+            <tr><th scope="row">Microcontrollers</th><td>STM32F401RE, Seeed XIAO nRF52840, ESP-01 (ESP8266)</td><td>STM32F401RE and ESP-01: VaultLink</td></tr>
+            <tr><th scope="row">Peripherals</th><td>GPIO, timer PWM, SysTick, USART</td><td>All four: VaultLink</td></tr>
+            <tr><th scope="row">Bench</th><td>Oscilloscope, function generator, DMM, bench supply</td><td></td></tr>
+            <tr><th scope="row">Tools</th><td>Keil uVision, Quartus Prime, LTspice, Git and GitHub, KiCad (learning)</td><td>Keil uVision: VaultLink. Quartus Prime: PWM controller</td></tr>
+            <tr><th scope="row">Quality</th><td>Six Sigma Yellow Belt, earned December 2026</td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
 
-      <div class="bench">
-        <h3 class="sub-head">From the bench</h3>
-        <p class="sub-copy">Build and debugging shots from VaultLink. Scroll sideways for more</p>
-        <ul class="bench-strip">
-          <li><figure><img src="assets/img/bench-enter-pi.jpg" width="420" height="560" alt="The breadboarded LCD reading ENTER PI, with the last characters missing." loading="lazy"><figcaption>"ENTER PIN:" came out as "ENTER PI", the first sign of dead LCD columns</figcaption></figure></li>
-          <li><figure><img src="assets/img/bench-full-contrast.jpg" width="420" height="560" alt="The LCD at full contrast with every character cell lit except two columns." loading="lazy"><figcaption>Contrast all the way up: every cell lights except columns 10 and 11</figcaption></figure></li>
-          <li><figure><img src="assets/img/bench-delete-flow.jpg" width="1600" height="568" alt="Four close-ups of the LCD reading PIN and DELETE, PIN and ADD USER, NO USERS, and DENIED." loading="lazy"><figcaption>Testing the owner menu: delete, add, no users left and denied</figcaption></figure></li>
-          <li><figure><img src="assets/img/bench-owner-menu.jpg" width="720" height="694" alt="Two photos of the lock: the LCD reading PIN and OPEN, then the owner menu reading C plus, D minus, B Away." loading="lazy"><figcaption>Opening the owner menu with B, straight from the open screen</figcaption></figure></li>
-          <li><figure><img src="assets/img/bench-lockout-log.jpg" width="550" height="572" alt="A Keil memory log with timestamps down the left side and the PIN buffer bytes changing on each line." loading="lazy"><figcaption>Keil's memory log with timestamps, used to time the lockout before calibration</figcaption></figure></li>
-        </ul>
-      </div>
-    </section>
+      <section class="section" id="about">
+        <div class="section-head">
+          <h2>Outside the lab</h2>
+          <p>Side projects, movies, books and whatever's on repeat</p>
+        </div>
 
-    <section class="section wrap" id="skills">
-      <div class="section-head">
-        <h2>Skills</h2>
-        <p>What I have used on real projects, not just read about</p>
-      </div>
-      <dl class="skills">
-        <div><dt>Languages</dt><dd>C, Python, ARM assembly, Arduino</dd></div>
-        <div><dt>Microcontrollers</dt><dd>STM32F401RE, Seeed XIAO nRF52840, ESP-01 (ESP8266)</dd></div>
-        <div><dt>Peripherals</dt><dd>GPIO, timer PWM, SysTick, USART</dd></div>
-        <div><dt>Bench</dt><dd>Oscilloscope, function generator, DMM, bench supply</dd></div>
-        <div><dt>Tools</dt><dd>Keil uVision, Quartus Prime, LTspice, Git and GitHub, KiCad (learning)</dd></div>
-        <div><dt>Quality</dt><dd>Six Sigma Yellow Belt, earned December 2026</dd></div>
-      </dl>
-    </section>
+        <div class="about">
+          <div class="party"><!-- Hidden while empty. Add the photo and avatar here:
+            <div class="portrait portrait-photo"><img src="assets/img/angel.jpg" alt="Angel Lopez" width="480" height="600"></div>
+            <div class="portrait portrait-pixel"><img src="assets/img/angel-pixel.png" alt="Pixel art Angel" width="64" height="64"></div>
+          --></div>
 
-    <section class="section wrap" id="about">
-      <div class="section-head">
-        <h2>Outside the lab</h2>
-        <p>The person behind the breadboard</p>
-      </div>
-
-      <div class="about">
-        <div class="party"><!-- Hidden while empty. Add the photo and avatar here:
-          <div class="portrait portrait-photo"><img src="assets/img/angel.jpg" alt="Angel Lopez" width="480" height="600"></div>
-          <div class="portrait portrait-pixel"><img src="assets/img/angel-pixel.png" alt="Pixel art Angel" width="64" height="64"></div>
-        --></div>
-
-        <div class="status">
-          <dl class="status-rows">
+          <dl class="status">
             <!-- Update this line whenever life changes -->
-            <div><dt>Now</dt><dd>Winter break: designing a custom RP2040 macropad PCB and building an electronic ocarina</dd></div>
-            <div><dt>Next</dt><dd>Analog Electronics and Embedded Systems Software in spring 2027</dd></div>
+            <div><dt>Now</dt><dd>Over winter break I'm designing a custom RP2040 macropad PCB and building an electronic ocarina</dd></div>
+            <div><dt>Off the clock</dt><dd>Building PCs, reading and finding new music. Ødegaard is my favorite Arsenal player</dd></div>
           </dl>
-          <div class="status-menu">
-            <p class="status-label">Off the clock</p>
-            <ul class="menu">
-              <li>Lifting</li>
-              <li>Running</li>
-              <li>Soccer, and an Arsenal fan. Ødegaard is my favorite</li>
-              <li>Building PCs</li>
+        </div>
+
+        <div class="about-split">
+          <div>
+            <h3 class="sub-head">Four favorites</h3>
+            <ul class="faves">
+              <li class="fave" tabindex="0">
+                <div class="fave-inner">
+                  <div class="fave-front"><img src="assets/img/poster-mood.jpg" width="600" height="835" alt="In the Mood for Love poster" loading="lazy"></div>
+                  <div class="fave-back"><p class="fave-take">The colors and framing are insane. Every frame is oozing with feeling.</p><span>2000</span><span>Wong Kar-wai</span></div>
+                </div>
+              </li>
+              <li class="fave" tabindex="0">
+                <div class="fave-inner">
+                  <div class="fave-front"><img src="assets/img/poster-punch.jpg" width="600" height="901" alt="Punch-Drunk Love poster" loading="lazy"></div>
+                  <div class="fave-back"><p class="fave-take">Uncut Gems, but somehow more anxious.</p><span>2002</span><span>Paul Thomas Anderson</span></div>
+                </div>
+              </li>
+              <li class="fave" tabindex="0">
+                <div class="fave-inner">
+                  <div class="fave-front"><img src="assets/img/poster-kiki.jpg" width="600" height="848" alt="Kiki's Delivery Service poster" loading="lazy"></div>
+                  <div class="fave-back"><p class="fave-take"><span class="cats" role="img" aria-label="5 cats"></span> out of 5</p><span>1989</span><span>Hayao Miyazaki</span></div>
+                </div>
+              </li>
+              <li class="fave" tabindex="0">
+                <div class="fave-inner">
+                  <div class="fave-front"><img src="assets/img/poster-scream.jpg" width="600" height="799" alt="Scream poster" loading="lazy"></div>
+                  <div class="fave-back"><p class="fave-take">The best horror movie, btw.</p><span>1996</span><span>Wes Craven</span></div>
+                </div>
+              </li>
+            </ul>
+            <p class="hint">Hover or tap a poster for my take</p>
+
+            <h3 class="sub-head reading-head">Currently reading</h3>
+            <ul class="reading">
+              <li><span>East of Eden</span><span class="reading-author">John Steinbeck</span></li>
+              <li><span>Wolf Solent</span><span class="reading-author">John Cowper Powys</span></li>
             </ul>
           </div>
+
+          <div>
+            <h3 class="sub-head">On repeat</h3>
+            <p class="sub-copy">Whatever's on repeat this week. I'm always looking for new music, so <a href="mailto:angelflop24@gmail.com?subject=Music%20rec">send me anything</a>!</p>
+            <!-- Spotify On Repeat updates itself. To show something else, paste any Spotify share link (track, album or playlist) into data-spotify -->
+            <div class="spotify-slot">
+              <a class="spotify-fallback" href="https://open.spotify.com/playlist/37i9dQZF1Epttv6LJiTwYf">On Repeat<span>Open in Spotify</span></a>
+              <iframe class="spotify" data-spotify="https://open.spotify.com/playlist/37i9dQZF1Epttv6LJiTwYf"
+                title="Spotify player: my On Repeat playlist" width="100%" height="352" loading="lazy"
+                allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </div>
+            <div class="spotify-slot">
+              <a class="spotify-fallback" href="https://open.spotify.com/playlist/0qw3Za7ParDrj2O61auXK4">water and poetry<span>Open in Spotify</span></a>
+              <iframe class="spotify" data-spotify="https://open.spotify.com/playlist/0qw3Za7ParDrj2O61auXK4"
+                title="Spotify player: my water and poetry playlist" width="100%" height="152" loading="lazy"
+                allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </div>
+            <div class="spotify-slot">
+              <a class="spotify-fallback" href="https://open.spotify.com/playlist/5obhAqxvtNAch9JxdPukZ7">same as it ever was<span>Open in Spotify</span></a>
+              <iframe class="spotify" data-spotify="https://open.spotify.com/playlist/5obhAqxvtNAch9JxdPukZ7"
+                title="Spotify player: my same as it ever was playlist" width="100%" height="152" loading="lazy"
+                allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="about-split">
-        <div>
-          <h3 class="sub-head">Four favorites</h3>
-          <ul class="faves">
-            <li class="fave" tabindex="0">
-              <div class="fave-inner">
-                <div class="fave-front"><img src="assets/img/poster-mood.jpg" width="600" height="835" alt="In the Mood for Love poster" loading="lazy"></div>
-                <div class="fave-back"><p class="fave-take">The colors and framing are insane. Every frame is oozing with feeling.</p><span>2000</span><span>Wong Kar-wai</span></div>
-              </div>
-            </li>
-            <li class="fave" tabindex="0">
-              <div class="fave-inner">
-                <div class="fave-front"><img src="assets/img/poster-punch.jpg" width="600" height="901" alt="Punch-Drunk Love poster" loading="lazy"></div>
-                <div class="fave-back"><p class="fave-take">Uncut Gems, but somehow more anxious.</p><span>2002</span><span>Paul Thomas Anderson</span></div>
-              </div>
-            </li>
-            <li class="fave" tabindex="0">
-              <div class="fave-inner">
-                <div class="fave-front"><img src="assets/img/poster-kiki.jpg" width="600" height="848" alt="Kiki's Delivery Service poster" loading="lazy"></div>
-                <div class="fave-back"><p class="fave-take"><span class="cats" role="img" aria-label="5 cats"></span> out of 5</p><span>1989</span><span>Hayao Miyazaki</span></div>
-              </div>
-            </li>
-            <li class="fave" tabindex="0">
-              <div class="fave-inner">
-                <div class="fave-front"><img src="assets/img/poster-scream.jpg" width="600" height="799" alt="Scream poster" loading="lazy"></div>
-                <div class="fave-back"><p class="fave-take">The best horror movie, btw.</p><span>1996</span><span>Wes Craven</span></div>
-              </div>
-            </li>
-          </ul>
-
-          <h3 class="sub-head reading-head">Currently reading</h3>
-          <ul class="reading">
-            <li><span>East of Eden</span><span class="reading-author">John Steinbeck</span></li>
-            <li><span>Wolf Solent</span><span class="reading-author">John Cowper Powys</span></li>
-          </ul>
+      <section class="section" id="background">
+        <div class="section-head">
+          <h2>Background</h2>
         </div>
-
-        <div>
-          <h3 class="sub-head">On repeat</h3>
-          <p class="sub-copy">Whatever's on repeat this week. I'm always looking for new music, so <a href="mailto:angelflop24@gmail.com?subject=Music%20rec">send me anything</a>!</p>
-          <!-- Spotify On Repeat updates itself. To show something else, paste any Spotify share link (track, album or playlist) into data-spotify -->
-          <iframe class="spotify" data-spotify="https://open.spotify.com/playlist/37i9dQZF1Epttv6LJiTwYf"
-            title="Spotify player: my On Repeat playlist" width="100%" height="352" loading="lazy"
-            allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-          <iframe class="spotify" data-spotify="https://open.spotify.com/playlist/0qw3Za7ParDrj2O61auXK4"
-            title="Spotify player: my water and poetry playlist" width="100%" height="152" loading="lazy"
-            allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-          <iframe class="spotify" data-spotify="https://open.spotify.com/playlist/5obhAqxvtNAch9JxdPukZ7"
-            title="Spotify player: my same as it ever was playlist" width="100%" height="152" loading="lazy"
-            allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <div class="timeline">
+          <article class="part">
+            <h3>Texas A&amp;M University</h3>
+            <p class="meta">B.S. in Electronic Systems Engineering Technology, expected December 2028. GPA 3.53</p>
+            <ul class="ticks">
+              <li>Took Embedded Systems Development in C, Microcontroller Architecture, Digital Electronics, Six Sigma and applied statistics</li>
+              <li>Taking Analog Electronics and Embedded Systems Software in spring 2027</li>
+              <li>Member of the Society of Hispanic Professional Engineers since August 2026</li>
+            </ul>
+          </article>
+          <article class="part">
+            <h3>H-E-B, Personal Shopper</h3>
+            <p class="meta">Burleson, TX. Summers and breaks since August 2023</p>
+            <ul class="ticks">
+              <li>Pick about 170 units per hour against curbside and delivery deadlines, consistently in the store's top 10</li>
+              <li>Train new hires on order picking</li>
+            </ul>
+          </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section wrap" id="background">
-      <div class="section-head">
-        <h2>Background</h2>
-      </div>
-      <div class="timeline">
-        <article class="entry">
-          <p class="meta">Expected December 2028</p>
-          <h3>Texas A&amp;M University</h3>
-          <p>B.S. in Electronic Systems Engineering Technology · GPA 3.53</p>
-          <ul class="ticks">
-            <li>Done: Embedded Systems Development in C, Microcontroller Architecture, Digital Electronics, Six Sigma and applied statistics</li>
-            <li>Spring 2027: Analog Electronics, Embedded Systems Software</li>
-            <li>Member of the Society of Hispanic Professional Engineers since August 2026</li>
-          </ul>
-        </article>
-        <article class="entry">
-          <p class="meta">Summers and breaks since August 2023</p>
-          <h3>H-E-B, Personal Shopper</h3>
-          <p>Burleson, TX</p>
-          <ul class="ticks">
-            <li>Pick about 170 units per hour against curbside and delivery deadlines, consistently in the store's top 10</li>
-            <li>Train new hires on order picking</li>
-          </ul>
-        </article>
-      </div>
-    </section>
+      <section class="section contact" id="contact">
+        <h2>Let's talk</h2>
+        <p class="lede">Email's the fastest way to reach me. I'm in Fort Worth and can work full time in summer 2027.</p>
+        <p class="contact-mail"><a href="mailto:angelflop24@gmail.com">angelflop24@gmail.com</a></p>
+      </section>
+    </main>
 
-    <section class="section wrap contact" id="contact">
-      <h2>Let's talk</h2>
-      <p class="lede">Email is the fastest way to reach me. I'm in Fort Worth and available full time in summer 2027.</p>
-      <a class="contact-mail" href="mailto:angelflop24@gmail.com">angelflop24@gmail.com</a>
-      <div class="actions">
-        <a class="btn" href="https://www.linkedin.com/in/angelflop">LinkedIn</a>
-        <a class="btn" href="https://github.com/angelongit">GitHub</a>
-        <a class="btn" href="Angel_Lopez_Resume.pdf">Resume</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer wrap">
-    <span>Angel Lopez, 2026</span>
-    <span>Plain HTML, CSS and a little JavaScript</span>
-  </footer>
+    <footer class="edge">
+      <span class="ref" aria-hidden="true">J2</span>
+      <nav class="fingers" aria-label="Contact">
+        <a href="mailto:angelflop24@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/angelflop">LinkedIn</a>
+        <a href="https://github.com/angelongit">GitHub</a>
+        <a href="Angel_Lopez_Resume.pdf">Resume</a>
+      </nav>
+      <p class="marking">Angel Lopez, rev. December 2026</p>
+    </footer>
+  </div>
 
   <script src="assets/site.js"></script>
 </body>
