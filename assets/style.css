@@ -273,6 +273,11 @@ h3 { font-size: 22px; line-height: 1.25; font-weight: 500; }
 .about-split { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; margin-top: 64px; }
 .sub-head { font-size: 20px; margin-bottom: 16px; }
 .sub-copy { color: var(--text-2); margin: -8px 0 16px; }
+.sub-copy a { color: var(--accent-ink); text-underline-offset: 3px; }
+.reading-head { margin-top: 40px; }
+.reading li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.reading li:last-child { border-bottom: 1px solid var(--line); }
+.reading-author { color: var(--muted); text-align: right; }
 
 /* Four favorites: flip on hover, focus or tap */
 .faves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
