@@ -322,6 +322,7 @@ h3 { font-size: 22px; line-height: 1.25; font-weight: 500; }
 .js .faves.in .fave:nth-child(4) { transition-delay: 180ms; }
 
 .spotify { display: block; border: 0; border-radius: 12px; background: var(--card); }
+.spotify + .spotify { margin-top: 12px; }
 
 /* ---------- Background and contact ---------- */
 
