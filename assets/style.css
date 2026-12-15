@@ -299,7 +299,13 @@ h3 { font-size: 22px; line-height: 1.25; font-weight: 500; }
   transform: rotateY(180deg); background: var(--raised);
   font-size: 13px; line-height: 1.4; color: var(--text-2); gap: 4px;
 }
-.fave-back span:first-child { font-variant-numeric: tabular-nums; color: var(--text); }
+.fave-back > span:first-of-type { font-variant-numeric: tabular-nums; color: var(--text); }
+.fave-take { margin-bottom: auto; font-size: 14px; line-height: 1.35; color: var(--text); }
+/* Five 8-bit cats for Kiki, one sprite repeated */
+.cats {
+  display: block; width: 94px; height: 12px; margin-bottom: 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1 0 10 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23c4abe8' d='M1 0h1v1H1zM7 0h1v1H7zM1 1h2v1H1zM6 1h2v1H6zM1 2h7v1H1zM1 3h1v1H1zM3 3h3v1H3zM7 3h1v1H7zM1 4h7v1H1zM2 5h5v1H2z'/%3E%3C/svg%3E") 0 0 / 20px 12px repeat-x;
+}
 .fave-title { font-size: 14px; line-height: 1.25; font-weight: 500; }
 
 /* Each poster is drawn in CSS from the film's own palette */
