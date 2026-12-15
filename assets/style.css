@@ -153,9 +153,7 @@ p { text-wrap: pretty; }
 .hero-text { order: -1; }
 .lede { font-size: 17px; line-height: 1.6; color: var(--silk-2); max-width: 34rem; }
 .lede + .lede { margin-top: 16px; }
-.fab-notes { margin-top: 20px; list-style: decimal; padding-left: 22px; font-size: 15px; color: var(--silk-2); }
-.fab-notes li + li { margin-top: 2px; }
-.fab-notes li::marker { color: var(--silk-3); font-variant-numeric: tabular-nums; }
+.hero-title { margin-top: 14px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 500; color: var(--silk-2); }
 
 /* The 1602 module: its own green board, mounted on ours */
 .lcd-figure { margin: 0; }
@@ -393,8 +391,10 @@ code { font: 0.92em ui-monospace, "Cascadia Mono", Consolas, monospace; padding:
   .header-pins { gap: 10px 20px; }
   .header-pins .ref { display: none; }
   .hero { padding-top: 28px; }
+  .hero h1 { font-size: clamp(36px, 11vw, 56px); }
+  .hero-title { margin-top: 10px; font-size: 19px; }
+  .lede + .lede { margin-top: 12px; }
   .lede { font-size: 16px; }
-  .fab-notes { margin-top: 16px; }
   .hero-text .actions { margin-top: 20px; }
   .hero-grid { gap: 40px; margin-top: 20px; }
   .section { padding-top: 88px; }
