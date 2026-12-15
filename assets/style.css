@@ -133,9 +133,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center;
   min-height: calc(100svh - 64px); padding-block: 64px;
 }
-.eyebrow { font-size: 15px; color: var(--accent-ink); margin-bottom: 20px; }
-.hero h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.06; font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
+.hero h1 { font-size: clamp(44px, 6vw, 72px); line-height: 1.04; font-weight: 500; letter-spacing: -0.03em; }
 .lede { margin-top: 24px; max-width: 36rem; font-size: 18px; line-height: 1.6; color: var(--text-2); }
+.lede + .lede { margin-top: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.chips li {
+  padding: 6px 12px; border-radius: 8px; font-size: 14px; color: var(--text-2);
+  background: var(--raised); border: 1px solid var(--line);
+}
 
 .hero-text, .lcd-figure { transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
 .lcd-figure { transition-delay: 80ms; }
@@ -173,6 +178,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .lcd-glass span.lcd-cursor { background: #f6f1fd; animation: blink 1.06s steps(1) infinite; }
 .lcd-figure figcaption { margin-top: 16px; max-width: 520px; margin-left: auto; font-size: 13px; color: var(--muted); }
+.lcd { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* From the bench: a sideways strip of real build photos */
+.bench { margin-top: 64px; }
+.bench-strip {
+  display: flex; gap: 16px; overflow-x: auto; padding-bottom: 16px;
+  scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--raised-2) transparent;
+}
+.bench-strip li { flex: none; scroll-snap-align: start; }
+.bench-strip figure { margin: 0; display: table; }  /* table + table-caption keeps each caption as wide as its photo */
+.bench-strip img { height: 280px; width: auto; border-radius: 12px; border: 1px solid var(--line); }
+.bench-strip figcaption { display: table-caption; caption-side: bottom; padding-top: 8px; font-size: 13px; color: var(--muted); }
 
 /* ---------- Sections ---------- */
 
@@ -306,24 +323,8 @@ h3 { font-size: 22px; line-height: 1.25; font-weight: 500; }
   display: block; width: 94px; height: 12px; margin-bottom: 4px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1 0 10 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23c4abe8' d='M1 0h1v1H1zM7 0h1v1H7zM1 1h2v1H1zM6 1h2v1H6zM1 2h7v1H1zM1 3h1v1H1zM3 3h3v1H3zM7 3h1v1H7zM1 4h7v1H1zM2 5h5v1H2z'/%3E%3C/svg%3E") 0 0 / 20px 12px repeat-x;
 }
-.fave-title { font-size: 14px; line-height: 1.25; font-weight: 500; }
-
-/* Each poster is drawn in CSS from the film's own palette */
-.fave-mood .fave-front { background: linear-gradient(180deg, #7a1119, #3f070c); color: #f0d49b; font-family: Georgia, "Times New Roman", serif; }
-.fave-mood .fave-front::before { content: ""; position: absolute; left: 50%; top: 12%; bottom: 30%; width: 1px; background: rgba(240, 212, 155, 0.5); }
-.fave-punch .fave-front {
-  background:
-    linear-gradient(180deg, transparent 38%, #e0413c 38% 41%, transparent 41% 45%, #f4f1f8 45% 46%, transparent 46% 50%, #f2a33a 50% 52%, transparent 52%),
-    linear-gradient(180deg, #2348a8, #142a68);
-}
-.fave-kiki .fave-front { background: linear-gradient(180deg, #8fc3e6, #d7ebf5); color: #182544; }
-.fave-kiki .fave-front::before {
-  content: ""; position: absolute; top: 22%; left: 50%; width: 44%; height: 18%; translate: -50% 0;
-  background: #d22f3c; clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 50% 55%, 0 100%);
-}
-.fave-scream .fave-front { background: #0a0a0b; color: #f5f3f8; }
-.fave-scream .fave-title { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-.fave-scream .fave-front::before { content: ""; position: absolute; left: 12px; right: 12px; bottom: 44px; height: 2px; background: #c8202b; }
+.fave-front { background: var(--raised); }
+.fave-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* Cards deal in when the row scrolls into view */
 .js .fave { opacity: 0; transform: translateY(12px); transition: opacity 400ms var(--ease), transform 400ms var(--ease); }
@@ -411,6 +412,7 @@ td.pin { font-family: var(--mono); color: var(--text); white-space: nowrap; }
   .portrait-photo { width: 160px; }
   .portrait-pixel { width: 88px; }
   .faves { grid-template-columns: repeat(2, 1fr); }
+  .bench-strip img { height: 220px; }
   .status { padding: 20px; }
 }
 

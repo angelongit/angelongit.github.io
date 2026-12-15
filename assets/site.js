@@ -2,6 +2,7 @@
 const root = document.documentElement;
 const boot = document.getElementById('boot');
 let booted = false;
+if (!matchMedia('(hover: hover)').matches) boot.querySelector('.boot-skip').textContent = 'TAP TO SKIP';
 function finishBoot() {
   if (booted) return;
   booted = true;
@@ -29,11 +30,39 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Hero LCD: 2 rows of 16 character cells, with a blinking cursor after line 2.
 const lcd = document.getElementById('lcd');
-for (const line of [lcd.dataset.line1, lcd.dataset.line2]) {
-  const row = line.padEnd(16).slice(0, 16);
-  for (const ch of row) lcd.append(Object.assign(document.createElement('span'), { textContent: ch }));
+const cells = Array.from({ length: 32 }, () => lcd.appendChild(document.createElement('span')));
+function show(line1, line2) {
+  const chars = line1.padEnd(16).slice(0, 16) + line2.padEnd(16).slice(0, 16);
+  cells.forEach((cell, i) => { cell.textContent = chars[i]; cell.classList.remove('lcd-cursor'); });
+  cells[16 + Math.min(line2.length, 15)].classList.add('lcd-cursor');
 }
-lcd.children[16 + lcd.dataset.line2.length]?.classList.add('lcd-cursor');
+const home = [lcd.dataset.line1, lcd.dataset.line2];
+show(...home);
+
+// Click or tap cycles through screens VaultLink really showed, kept to the 8 columns its LCD could light.
+const screens = [home, ['PIN:', 'OPEN'], ['PIN:', 'LOCKED'], ['PIN:', 'LOCKOUT']];
+let screen = 0;
+let typed = '';
+document.getElementById('lcd-module').addEventListener('click', () => {
+  typed = '';
+  screen = (screen + 1) % screens.length;
+  show(...screens[screen]);
+});
+
+// Typing writes to line 2 while the LCD is on screen. Escape puts the greeting back.
+let lcdOnScreen = true;
+new IntersectionObserver(([entry]) => { lcdOnScreen = entry.isIntersecting; }).observe(lcd);
+addEventListener('keydown', (e) => {
+  // boot.isConnected: the key that skips the intro should not also type
+  if (boot.isConnected || !lcdOnScreen || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Backspace') typed = typed.slice(0, -1);
+  else if (e.key === 'Escape') typed = '';
+  else if (/^[!-~]$/.test(e.key) || (e.key === ' ' && typed)) typed += e.key.toUpperCase();
+  else return;  // Tab, arrows and a leading space keep their normal jobs
+  e.preventDefault();
+  screen = 0;
+  show(home[0], typed ? typed.slice(-15) : home[1]);
+});
 
 // Spotify: data-spotify takes a normal share link, so changing the song is one paste.
 for (const frame of document.querySelectorAll('[data-spotify]')) {

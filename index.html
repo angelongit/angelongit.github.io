@@ -42,9 +42,14 @@
   <main id="main">
     <section class="hero wrap" id="top">
       <div class="hero-text">
-        <p class="eyebrow">Electronic Systems Engineering Technology, Texas A&amp;M</p>
-        <h1>I build embedded hardware and test it against measured data</h1>
-        <p class="lede">My strongest build is a keypad lock box written entirely in ARM assembly. I'm looking for a Summer 2027 internship in hardware, firmware or test in Dallas&#8209;Fort Worth.</p>
+        <h1>Hi, I'm Angel</h1>
+        <p class="lede">I'm an Electronic Systems Engineering Technology student at Texas A&amp;M who works between hardware and firmware. I've written a keypad lock box entirely in ARM assembly, built a motor speed controller out of flip-flops on an FPGA, and I check what I build against measured data.</p>
+        <p class="lede">Outside the lab I lift, run, play soccer and watch Arsenal. I build PCs, read, and I'm always hunting for new music. Right now I'm looking for a Summer 2027 internship in hardware, firmware or test in Dallas&#8209;Fort Worth.</p>
+        <ul class="chips">
+          <li>Fort Worth, TX</li>
+          <li>Texas A&amp;M, class of 2028</li>
+          <li>English and Spanish</li>
+        </ul>
         <div class="actions">
           <a class="btn btn-primary" href="#projects">See my projects</a>
           <a class="btn" href="mailto:angelflop24@gmail.com">Email me</a>
@@ -52,14 +57,14 @@
       </div>
 
       <figure class="lcd-figure">
-        <div class="lcd" role="img" aria-label="A 16 by 2 character LCD reading: Hi, I'm Angel. ESET at TAMU, class of 2028.">
+        <div class="lcd" id="lcd-module" role="img" aria-label="A 16 by 2 character LCD reading: Hi, I'm Angel. ESET at TAMU, class of 2028.">
           <div class="lcd-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="lcd-bezel">
             <div class="lcd-glass" id="lcd" data-line1="HI, I'M ANGEL" data-line2="ESET @ TAMU '28"></div>
           </div>
           <span class="lcd-silk" aria-hidden="true">1602A</span>
         </div>
-        <figcaption>The same kind of 16x2 HD44780 display I drove from ARM assembly in VaultLink</figcaption>
+        <figcaption>The same kind of 16x2 display I drove from ARM assembly in VaultLink. Type to write on it, or tap it to cycle through VaultLink's screens</figcaption>
       </figure>
     </section>
 
@@ -120,6 +125,18 @@
           </div>
         </article>
       </div>
+
+      <div class="bench">
+        <h3 class="sub-head">From the bench</h3>
+        <p class="sub-copy">Build and debugging shots from VaultLink. Scroll sideways for more</p>
+        <ul class="bench-strip">
+          <li><figure><img src="assets/img/bench-enter-pi.jpg" width="420" height="560" alt="The breadboarded LCD reading ENTER PI, with the last characters missing." loading="lazy"><figcaption>"ENTER PIN:" came out as "ENTER PI", the first sign of dead LCD columns</figcaption></figure></li>
+          <li><figure><img src="assets/img/bench-full-contrast.jpg" width="420" height="560" alt="The LCD at full contrast with every character cell lit except two columns." loading="lazy"><figcaption>Contrast all the way up: every cell lights except columns 10 and 11</figcaption></figure></li>
+          <li><figure><img src="assets/img/bench-delete-flow.jpg" width="1600" height="568" alt="Four close-ups of the LCD reading PIN and DELETE, PIN and ADD USER, NO USERS, and DENIED." loading="lazy"><figcaption>Testing the owner menu: delete, add, no users left and denied</figcaption></figure></li>
+          <li><figure><img src="assets/img/bench-owner-menu.jpg" width="720" height="694" alt="Two photos of the lock: the LCD reading PIN and OPEN, then the owner menu reading C plus, D minus, B Away." loading="lazy"><figcaption>Opening the owner menu with B, straight from the open screen</figcaption></figure></li>
+          <li><figure><img src="assets/img/bench-lockout-log.jpg" width="550" height="572" alt="A Keil memory log with timestamps down the left side and the PIN buffer bytes changing on each line." loading="lazy"><figcaption>Keil's memory log with timestamps, used to time the lockout before calibration</figcaption></figure></li>
+        </ul>
+      </div>
     </section>
 
     <section class="section wrap" id="skills">
@@ -139,7 +156,7 @@
 
     <section class="section wrap" id="about">
       <div class="section-head">
-        <h2>About me</h2>
+        <h2>Outside the lab</h2>
         <p>The person behind the breadboard</p>
       </div>
 
@@ -151,17 +168,16 @@
 
         <div class="status">
           <dl class="status-rows">
-            <div><dt>Based in</dt><dd>Fort Worth, TX</dd></div>
-            <div><dt>Studying</dt><dd>Electronic Systems Engineering Technology, Texas A&amp;M</dd></div>
-            <div><dt>Speaks</dt><dd>English, Spanish</dd></div>
-            <div><dt>Looking for</dt><dd>A Summer 2027 internship in DFW</dd></div>
+            <!-- Update this line whenever life changes -->
+            <div><dt>Now</dt><dd>Winter break: designing a custom RP2040 macropad PCB and building an electronic ocarina</dd></div>
+            <div><dt>Next</dt><dd>Analog Electronics and Embedded Systems Software in spring 2027</dd></div>
           </dl>
           <div class="status-menu">
             <p class="status-label">Off the clock</p>
             <ul class="menu">
               <li>Lifting</li>
               <li>Running</li>
-              <li>Soccer</li>
+              <li>Soccer, and an Arsenal fan. Ødegaard is my favorite</li>
               <li>Building PCs</li>
             </ul>
           </div>
@@ -172,27 +188,27 @@
         <div>
           <h3 class="sub-head">Four favorites</h3>
           <ul class="faves">
-            <li class="fave fave-mood" tabindex="0">
+            <li class="fave" tabindex="0">
               <div class="fave-inner">
-                <div class="fave-front"><span class="fave-title">In the Mood for Love</span></div>
+                <div class="fave-front"><img src="assets/img/poster-mood.jpg" width="600" height="835" alt="In the Mood for Love poster" loading="lazy"></div>
                 <div class="fave-back"><p class="fave-take">The colors and framing are insane. Every frame is oozing with feeling.</p><span>2000</span><span>Wong Kar-wai</span></div>
               </div>
             </li>
-            <li class="fave fave-punch" tabindex="0">
+            <li class="fave" tabindex="0">
               <div class="fave-inner">
-                <div class="fave-front"><span class="fave-title">Punch-Drunk Love</span></div>
+                <div class="fave-front"><img src="assets/img/poster-punch.jpg" width="600" height="901" alt="Punch-Drunk Love poster" loading="lazy"></div>
                 <div class="fave-back"><p class="fave-take">Uncut Gems, but somehow more anxious.</p><span>2002</span><span>Paul Thomas Anderson</span></div>
               </div>
             </li>
-            <li class="fave fave-kiki" tabindex="0">
+            <li class="fave" tabindex="0">
               <div class="fave-inner">
-                <div class="fave-front"><span class="fave-title">Kiki's Delivery Service</span></div>
+                <div class="fave-front"><img src="assets/img/poster-kiki.jpg" width="600" height="848" alt="Kiki's Delivery Service poster" loading="lazy"></div>
                 <div class="fave-back"><p class="fave-take"><span class="cats" role="img" aria-label="5 cats"></span> out of 5</p><span>1989</span><span>Hayao Miyazaki</span></div>
               </div>
             </li>
-            <li class="fave fave-scream" tabindex="0">
+            <li class="fave" tabindex="0">
               <div class="fave-inner">
-                <div class="fave-front"><span class="fave-title">Scream</span></div>
+                <div class="fave-front"><img src="assets/img/poster-scream.jpg" width="600" height="799" alt="Scream poster" loading="lazy"></div>
                 <div class="fave-back"><p class="fave-take">The best horror movie, btw.</p><span>1996</span><span>Wes Craven</span></div>
               </div>
             </li>
