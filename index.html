@@ -74,7 +74,7 @@
           <img src="assets/img/vaultlink-pin.jpg" width="900" height="1200" alt="VaultLink on the bench at night: an STM32 Nucleo board with red status lights, a nest of jumper wires, and a blue 16x2 LCD reading PIN with a blinking cursor." loading="lazy">
         </figure>
         <div class="feature-body">
-          <p class="meta">ESET 349, Microcontroller Architecture · Team of 2 · Fall 2026</p>
+          <p class="meta">ESET 349, Microcontroller Architecture · Fall 2026</p>
           <h3>VaultLink <span class="tag">Complete</span></h3>
           <p>A keypad lock box on an STM32F401RE, written entirely in ARM assembly and demoed working in the lab on December 3, 2026.</p>
           <ul class="ticks">
@@ -85,7 +85,7 @@
           </ul>
           <div class="note">
             <p class="note-label">Bench note</p>
-            <p>The 30 s lockout measured 40 s on the board. Each delay-loop pass cost 4 cycles, not the 3 we assumed, because a taken branch refills the Cortex-M4 pipeline. We recalibrated to 250 ns per count and measured 30 s.</p>
+            <p>The 30 s lockout measured 40 s on the board. Each delay-loop pass cost 4 cycles, not the 3 I assumed, because a taken branch refills the Cortex-M4 pipeline. I recalibrated to 250 ns per count and measured 30 s.</p>
           </div>
           <div class="actions">
             <a class="btn btn-primary" href="vaultlink.html">Read the write-up</a>
@@ -114,7 +114,7 @@
           </div>
           <p class="meta">tidalByte 26 hackathon · Texas A&amp;M · November 2026</p>
           <h3>Pengbit <span class="tag tag-quiet">Hackathon</span></h3>
-          <p>A pixel penguin that grows when you move and shivers when you sit too long, fed by a phone's accelerometer and a webcam posture check. Built with Claude Code over a hackathon weekend. My part was the pet's rules and the prompts behind Professor Liveoak, its AI coach.</p>
+          <p>A pixel penguin that grows when you move and shivers when you sit too long, fed by a phone's accelerometer and a webcam posture check. Built by a team over a hackathon weekend, with the code written in Claude Code. My part was the mechanics: how movement, long sitting streaks and posture change the pet.</p>
           <div class="actions">
             <a class="btn" href="https://github.com/angelongit/pengbit">Code on GitHub</a>
           </div>
@@ -128,12 +128,12 @@
         <p>What I have used on real projects, not just read about</p>
       </div>
       <dl class="skills">
-        <div><dt>Languages</dt><dd>C, Python, ARM assembly, VHDL, Arduino</dd></div>
+        <div><dt>Languages</dt><dd>C, Python, ARM assembly, Arduino</dd></div>
         <div><dt>Microcontrollers</dt><dd>STM32F401RE, Seeed XIAO nRF52840, ESP-01 (ESP8266)</dd></div>
         <div><dt>Peripherals</dt><dd>GPIO, timer PWM, SysTick, USART</dd></div>
         <div><dt>Bench</dt><dd>Oscilloscope, function generator, DMM, bench supply</dd></div>
         <div><dt>Tools</dt><dd>Keil uVision, Quartus Prime, LTspice, Git and GitHub, KiCad (learning)</dd></div>
-        <div><dt>Quality</dt><dd>Six Sigma Yellow Belt, December 2026</dd></div>
+        <div><dt>Quality</dt><dd>Six Sigma Yellow Belt, earned December 2026</dd></div>
       </dl>
     </section>
 
@@ -144,13 +144,10 @@
       </div>
 
       <div class="about">
-        <div class="party">
-          <!-- Photo slot: replace the placeholder div with
-               <img src="assets/img/angel.jpg" alt="Angel Lopez" width="480" height="600"> -->
-          <div class="portrait portrait-photo" aria-hidden="true"><span>AL</span></div>
-          <!-- Pixel avatar slot: same idea, with image-rendering: pixelated already set -->
-          <div class="portrait portrait-pixel" aria-hidden="true"><span>Avatar</span></div>
-        </div>
+        <div class="party"><!-- Hidden while empty. Add the photo and avatar here:
+          <div class="portrait portrait-photo"><img src="assets/img/angel.jpg" alt="Angel Lopez" width="480" height="600"></div>
+          <div class="portrait portrait-pixel"><img src="assets/img/angel-pixel.png" alt="Pixel art Angel" width="64" height="64"></div>
+        --></div>
 
         <div class="status">
           <dl class="status-rows">

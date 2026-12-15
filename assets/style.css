@@ -245,6 +245,8 @@ h3 { font-size: 22px; line-height: 1.25; font-weight: 500; }
 .about { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: stretch; }
 
 .party { display: flex; gap: 16px; align-items: flex-end; }
+.about:has(.party:empty) { display: block; }
+.party:empty { display: none; }
 .portrait {
   display: grid; place-items: center; border-radius: 12px;
   background: var(--raised); border: 1px dashed var(--line-strong);

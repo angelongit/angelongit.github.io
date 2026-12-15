@@ -48,7 +48,7 @@
         <h2>At a glance</h2>
         <div class="table-scroll">
           <table>
-            <tr><th scope="row">Course</th><td>ESET 349, Microcontroller Architecture, Texas A&amp;M. Team of 2, fall 2026</td></tr>
+            <tr><th scope="row">Course</th><td>ESET 349, Microcontroller Architecture, Texas A&amp;M, fall 2026</td></tr>
             <tr><th scope="row">Controller</th><td>STM32F401RE Nucleo-64</td></tr>
             <tr><th scope="row">Language</th><td>ARM assembly only, a course rule</td></tr>
             <tr><th scope="row">Toolchain</th><td>Keil uVision 5 with the ST-Link debugger</td></tr>
@@ -86,9 +86,9 @@
       <section>
         <h2>Problems found on the bench</h2>
         <h3>A 30 second lockout that took 40</h3>
-        <p>Every delay was first computed as 3 cycles per countdown pass, 187.5 ns at 16 MHz. A 160,000,000-count lockout measured 40 s on the board instead of 30 s. That works out to 250 ns, or 4 cycles, per pass: a taken branch on the Cortex-M4 refills the pipeline and costs more than assumed. We recalibrated to 250 ns per count, set the lockout to 120,000,000 counts and measured about 30 s.</p>
+        <p>Every delay was first computed as 3 cycles per countdown pass, 187.5 ns at 16 MHz. A 160,000,000-count lockout measured 40 s on the board instead of 30 s. That works out to 250 ns, or 4 cycles, per pass: a taken branch on the Cortex-M4 refills the pipeline and costs more than assumed. I recalibrated to 250 ns per count, set the lockout to 120,000,000 counts and measured about 30 s.</p>
         <h3>An LCD with dead columns</h3>
-        <p><code>ENTER PIN:</code> showed up as <code>ENTER PI</code>. At full contrast, columns 10 and 11 never lit and column 9 was weak, even before any of our code ran. The characters that did show were correct, so the fault was in the display module, not the wiring or the code. Every message was cut to fit columns 1 to 8, which is why the screens read <code>PIN:</code>, <code>OPEN</code> and <code>LOCKED</code>, and the module stayed in for the demo.</p>
+        <p><code>ENTER PIN:</code> showed up as <code>ENTER PI</code>. At full contrast, columns 10 and 11 never lit and column 9 was weak, even before any of my code ran. The characters that did show were correct, so the fault was in the display module, not the wiring or the code. Every message was cut to fit columns 1 to 8, which is why the screens read <code>PIN:</code>, <code>OPEN</code> and <code>LOCKED</code>, and the module stayed in for the demo.</p>
         <figure>
           <img src="assets/img/vaultlink-pin.jpg" width="900" height="1200" alt="The breadboarded lock at night with the LCD reading PIN and a cursor, text kept to the left half of the screen." loading="lazy">
           <figcaption>The PIN prompt, kept to the left 8 columns</figcaption>
@@ -116,8 +116,8 @@
       </section>
 
       <section>
-        <h2>How we worked</h2>
-        <p>Every design choice went into a <a href="https://github.com/angelongit/VaultLink/blob/main/Documentation/design-decisions.md">design log</a> with the problem, the options, what we picked and why: 58 entries by demo day. Each feature was verified on the board before it was marked done, and the debugger screenshots are in the repo.</p>
+        <h2>How I worked</h2>
+        <p>Every design choice went into a <a href="https://github.com/angelongit/VaultLink/blob/main/Documentation/design-decisions.md">design log</a> with the problem, the options, what I picked and why: 58 entries by demo day. Each feature was verified on the board before it was marked done, and the debugger screenshots are in the repo.</p>
       </section>
     </div>
   </main>

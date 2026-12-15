@@ -17,4 +17,4 @@ Portfolio site for Angel Lopez. Plain HTML, CSS and a little JavaScript, served 
 
 - **Song on repeat:** in `index.html`, paste any Spotify share link into `data-spotify="..."`.
 - **Hero LCD text:** `data-line1` and `data-line2` on `#lcd`, 16 characters per line at most.
-- **Photo and pixel avatar:** replace the placeholder `<div>`s marked in the About section with `<img>` tags.
+- **Photo and pixel avatar:** uncomment the two lines inside `.party` in the About section and add the images. The slot stays hidden while it is empty.
