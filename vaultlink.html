@@ -4,127 +4,127 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VaultLink, a keypad lock box in ARM assembly | Angel Lopez</title>
-  <meta name="description" content="VaultLink is a Wi-Fi connected, multi-user keypad lock box on an STM32F401RE, written entirely in ARM assembly.">
+  <meta name="description" content="VaultLink is a Wi-Fi connected keypad lock box on an STM32F401RE, written entirely in ARM assembly.">
+  <meta name="theme-color" content="#0b0a0f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">Angel Lopez</a>
-      <nav class="site-nav" aria-label="Main">
-        <a class="nav-link" href="index.html#projects">Projects</a>
-        <a class="nav-link" href="index.html#skills">Skills</a>
-        <a class="nav-link" href="index.html#background">Background</a>
-        <a class="nav-link" href="index.html#contact">Contact</a>
-        <a class="btn btn-primary" href="Angel_Lopez_Resume.pdf">Resume</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">Angel Lopez<span class="cursor" aria-hidden="true"></span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#background">Background</a>
+        <a href="index.html#contact">Contact</a>
       </nav>
+      <a class="btn btn-sm" href="Angel_Lopez_Resume.pdf">Resume</a>
     </div>
   </header>
 
-  <main id="main">
-    <div class="wrap">
-      <div class="page-head">
-        <a class="back" href="index.html#projects">Back to all projects</a>
-        <h1>VaultLink</h1>
-        <p class="lede">A Wi-Fi connected, multi-user keypad lock box on an STM32F401RE, written entirely in ARM assembly.</p>
-        <span class="status wip">In progress, demo the week of November 29</span>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/angelongit/VaultLink">Code on GitHub</a>
-        </div>
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <a class="back" href="index.html#projects">Back to projects</a>
+      <h1>VaultLink <span class="tag">Complete</span></h1>
+      <p class="lede">A Wi-Fi connected keypad lock box on an STM32F401RE, written entirely in ARM assembly. Demoed working in the ESET 349 lab on December 3, 2026.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/angelongit/VaultLink">Code on GitHub</a>
+        <a class="btn" href="https://github.com/angelongit/VaultLink/blob/main/Documentation/design-decisions.md">Design log</a>
       </div>
+    </div>
 
-      <!-- When a demo video exists, add it here:
-      <video controls preload="metadata" poster="assets/img/vaultlink-poster.jpg" style="width:100%;border-radius:10px">
-        <source src="assets/video/vaultlink-demo.mp4" type="video/mp4">
-      </video>
-      -->
+    <figure class="doc-hero">
+      <img src="assets/img/vaultlink-screens.jpg" width="1800" height="400" alt="Three photos of the breadboarded lock showing the LCD in three states: PIN with LOCKOUT, PIN with OPEN, and PIN with LOCKED.">
+      <figcaption>The LCD in lockout, open and locked</figcaption>
+    </figure>
 
-      <div class="doc">
-        <section>
-          <h2>At a glance</h2>
-          <table class="spec">
-            <tr><th scope="row">Type</th><td>Final project for ESET 349, Microcontroller Architecture, at Texas A&amp;M. Team of 2, fall 2026.</td></tr>
+    <div class="doc">
+      <section>
+        <h2>At a glance</h2>
+        <div class="table-scroll">
+          <table>
+            <tr><th scope="row">Course</th><td>ESET 349, Microcontroller Architecture, Texas A&amp;M. Team of 2, fall 2026</td></tr>
             <tr><th scope="row">Controller</th><td>STM32F401RE Nucleo-64</td></tr>
             <tr><th scope="row">Language</th><td>ARM assembly only, a course rule</td></tr>
-            <tr><th scope="row">Toolchain</th><td>Keil uVision 5 with an ST-Link debugger</td></tr>
-            <tr><th scope="row">Peripherals</th><td>4x4 membrane keypad, 16x2 character LCD, SG90 servo latch, piezo buzzer, status LEDs, magnetic reed switch on the lid, ESP-01 Wi-Fi module</td></tr>
+            <tr><th scope="row">Toolchain</th><td>Keil uVision 5 with the ST-Link debugger</td></tr>
+            <tr><th scope="row">Parts</th><td>4x4 membrane keypad, 16x2 HD44780 LCD, SG90 servo latch, piezo buzzer, red and green LEDs, reed switch on the lid, ESP-01 Wi-Fi module</td></tr>
           </table>
-        </section>
+        </div>
+      </section>
 
-        <section>
-          <h2>What it does</h2>
-          <ul>
-            <li>Each of up to 8 users has a 4 to 6 digit PIN, stored as a hash instead of the digits.</li>
-            <li>A correct PIN moves a servo that releases the latch. The box locks itself again when the lid closes.</li>
-            <li>Three wrong PINs lock the keypad out for 30 seconds, then 60, then 120.</li>
-            <li>Opening the lid while the box is locked sets off an alarm.</li>
-            <li>An admin user can add or remove users and view an access log from the keypad.</li>
-            <li>Over Wi-Fi, the owner's phone gets a notification for every unlock, lockout or tamper alarm, and can unlock the box remotely.</li>
-          </ul>
-        </section>
+      <section>
+        <h2>What it does</h2>
+        <ul class="ticks">
+          <li>Up to four users, one owner and three users, each with a 4-digit PIN kept in a table in RAM.</li>
+          <li>A correct PIN moves a servo that releases the latch. <code>#</code> locks it again, but only with the lid closed.</li>
+          <li>The box re-locks itself after 30 seconds with no key presses.</li>
+          <li>Three wrong PINs lock the keypad out. Only the owner PIN reopens it, and every other attempt costs a 30 second wait.</li>
+          <li>From the owner menu, the owner can add a user, delete a user or set away mode.</li>
+          <li>The LCD shows prompts and status, the LEDs show locked or open, and the buzzer confirms each action.</li>
+          <li>Over Wi-Fi, the owner's phone gets a notification for every unlock, lock and lockout. The lock works fully without it.</li>
+        </ul>
+        <p class="after-list">Not built, from the original plan: hashed or longer PINs, growing lockout times, a tamper alarm, an access log and remote unlock.</p>
+      </section>
 
-        <section>
-          <h2>Design</h2>
-          <p>One STM32 runs the whole lock. The Wi-Fi module sits on a single serial port, so removing it leaves the lock working. We build the offline lock first and add Wi-Fi on top.</p>
-          <figure class="framed">
-            <img src="assets/img/vaultlink-block-diagram.png" width="1310" height="826" alt="Block diagram: a 4x4 keypad and a lid reed switch feed the STM32F401RE. The STM32 drives the LCD, servo latch, buzzer and red and green LEDs. An ESP-01 Wi-Fi module connects over USART1 and reaches phones over Wi-Fi.">
-            <figcaption>Hardware block diagram from the project plan. Dashed boxes are the Wi-Fi layer.</figcaption>
-          </figure>
+      <section>
+        <h2>Reading the keypad</h2>
+        <p>The keypad's 16 keys sit where 4 row wires cross 4 column wires, and pressing a key connects one row to one column. The columns are inputs with internal pull-ups, so they read 1 when nothing is pressed. The program drives one row low at a time and reads the columns: the row being driven gives the key's row, and the column that reads 0 gives its column.</p>
+        <p>Why one row at a time: with every row driven low, all keys in the same column look the same. Holding 2 or holding 5 clears the same input bit.</p>
+        <div class="shots">
+          <figure><img src="assets/img/keil-no-key.png" width="567" height="760" alt="Keil System Viewer showing the GPIOC input register with bits 4 to 7 all set." loading="lazy"><figcaption>No key pressed</figcaption></figure>
+          <figure><img src="assets/img/keil-key-1.png" width="577" height="760" alt="Keil System Viewer showing input bit 4 cleared." loading="lazy"><figcaption>Holding 1 clears bit 4</figcaption></figure>
+          <figure><img src="assets/img/keil-key-2.png" width="567" height="760" alt="Keil System Viewer showing input bit 5 cleared." loading="lazy"><figcaption>Holding 2 clears bit 5</figcaption></figure>
+          <figure><img src="assets/img/keil-key-5.png" width="558" height="760" alt="Keil System Viewer showing input bit 5 cleared." loading="lazy"><figcaption>Holding 5 also clears bit 5</figcaption></figure>
+        </div>
+      </section>
 
-          <h3>Lock controller</h3>
-          <p>The lock is a state machine. The first two wrong PINs send the user back to try again and the third starts a lockout. A valid PIN silences the alarm.</p>
-          <figure class="framed">
-            <img src="assets/img/vaultlink-state-machine.png" width="1305" height="660" alt="State machine: Locked leads to Entering PIN on a key press, then to a PIN check. A valid PIN leads to Unlocked, which returns to Locked when the lid closes or after 10 seconds. A wrong PIN leads to Denied, and a third failure to Lockout for 30, 60 or 120 seconds. A forced lid leads to Alarm. An admin key in Unlocked opens the Admin menu.">
-            <figcaption>Lock state machine from the project plan.</figcaption>
-          </figure>
+      <section>
+        <h2>Problems found on the bench</h2>
+        <h3>A 30 second lockout that took 40</h3>
+        <p>Every delay was first computed as 3 cycles per countdown pass, 187.5 ns at 16 MHz. A 160,000,000-count lockout measured 40 s on the board instead of 30 s. That works out to 250 ns, or 4 cycles, per pass: a taken branch on the Cortex-M4 refills the pipeline and costs more than assumed. We recalibrated to 250 ns per count, set the lockout to 120,000,000 counts and measured about 30 s.</p>
+        <h3>An LCD with dead columns</h3>
+        <p><code>ENTER PIN:</code> showed up as <code>ENTER PI</code>. At full contrast, columns 10 and 11 never lit and column 9 was weak, even before any of our code ran. The characters that did show were correct, so the fault was in the display module, not the wiring or the code. Every message was cut to fit columns 1 to 8, which is why the screens read <code>PIN:</code>, <code>OPEN</code> and <code>LOCKED</code>, and the module stayed in for the demo.</p>
+        <figure>
+          <img src="assets/img/vaultlink-pin.jpg" width="900" height="1200" alt="The breadboarded lock at night with the LCD reading PIN and a cursor, text kept to the left half of the screen." loading="lazy">
+          <figcaption>The PIN prompt, kept to the left 8 columns</figcaption>
+        </figure>
+      </section>
 
-          <h3>Software choices</h3>
-          <ul>
-            <li><strong>No waiting in delay loops.</strong> A 1 ms SysTick interrupt keeps a millisecond counter that every timeout reads, so the keypad stays responsive while timers, the alarm and Wi-Fi run.</li>
-            <li><strong>Hashed PINs.</strong> Each PIN is stored as a 32-bit FNV-1a hash, which costs one XOR and one multiply per digit.</li>
-            <li><strong>Interrupt-driven lid sensor.</strong> The reed switch raises an external interrupt that flags a lid open or close for the state machine.</li>
-            <li><strong>Access log.</strong> The last 32 events are kept in a ring buffer.</li>
-          </ul>
-        </section>
+      <section>
+        <h2>Pin map</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Pins</th><th scope="col">Connected to</th></tr></thead>
+            <tbody>
+              <tr><td class="pin">PA0</td><td>Buzzer, TIM2 CH1 PWM</td></tr>
+              <tr><td class="pin">PA1, PA8</td><td>Red and green status LEDs</td></tr>
+              <tr><td class="pin">PA6</td><td>Servo signal, TIM3 CH1 PWM</td></tr>
+              <tr><td class="pin">PA9</td><td>ESP-01 RX, USART1 TX, one-way link</td></tr>
+              <tr><td class="pin">PB0 to PB9</td><td>LCD data D0 to D7, RS and E. RW tied to ground</td></tr>
+              <tr><td class="pin">PB12</td><td>Lid reed switch, input with pull-up, polled</td></tr>
+              <tr><td class="pin">PC0 to PC3</td><td>Keypad rows 1 to 4, outputs driven low one at a time</td></tr>
+              <tr><td class="pin">PC4 to PC7</td><td>Keypad columns 1 to 4, inputs with pull-ups</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="after-list">Left free on purpose: PA2 and PA3 for USB serial to the PC, PA5 for the on-board LED, and PA13 and PA14 for the debugger.</p>
+      </section>
 
-        <section>
-          <h2>Reading the keypad</h2>
-          <p>The keypad's 16 keys sit where 4 row wires cross 4 column wires, and pressing a key connects one row to one column. The columns are inputs with internal pull-ups, so they read 1 when nothing is pressed. The program drives one row low at a time and reads the columns: the row being driven gives the key's row, and the column that reads 0 gives its column.</p>
-          <p>I checked why the scan has to go one row at a time. With every row driven low, all keys in the same column look identical. In the screenshots below, holding 2 or holding 5 clears the same input bit.</p>
-          <div class="shots">
-            <figure><img src="assets/img/keil-no-key.png" width="567" height="760" alt="Keil System Viewer showing the GPIOC input register with bits 4 to 7 all set."><figcaption>No key pressed</figcaption></figure>
-            <figure><img src="assets/img/keil-key-1.png" width="577" height="760" alt="Keil System Viewer showing input bit 4 cleared."><figcaption>Holding 1 clears bit 4, column 1</figcaption></figure>
-            <figure><img src="assets/img/keil-key-2.png" width="567" height="760" alt="Keil System Viewer showing input bit 5 cleared."><figcaption>Holding 2 clears bit 5, column 2</figcaption></figure>
-            <figure><img src="assets/img/keil-key-5.png" width="558" height="760" alt="Keil System Viewer showing input bit 5 cleared."><figcaption>Holding 5 also clears bit 5</figcaption></figure>
-          </div>
-
-          <h3>Pin map for the keypad</h3>
-          <div class="table-scroll">
-            <table class="data">
-              <thead><tr><th scope="col">Keypad wire</th><th scope="col">STM32 pin</th><th scope="col">Mode</th></tr></thead>
-              <tbody>
-                <tr><td>Rows 1 to 4</td><td class="pin">PC0 to PC3</td><td>Outputs, driven low one at a time</td></tr>
-                <tr><td>Columns 1 to 4</td><td class="pin">PC4 to PC7</td><td>Inputs with pull-ups</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section>
-          <h2>Status</h2>
-          <p>As of November 16, 2026, the keypad interface is set up and verified on the board, and I am writing the lock logic. The finished lock box is due for its demo the week of November 29.</p>
-        </section>
-      </div>
+      <section>
+        <h2>How we worked</h2>
+        <p>Every design choice went into a <a href="https://github.com/angelongit/VaultLink/blob/main/Documentation/design-decisions.md">design log</a> with the problem, the options, what we picked and why: 58 entries by demo day. Each feature was verified on the board before it was marked done, and the debugger screenshots are in the repo.</p>
+      </section>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">Angel Lopez, 2026. <a href="index.html#contact">Contact</a></div>
+  <footer class="footer wrap">
+    <span>Angel Lopez, 2026</span>
+    <a href="index.html#contact">Contact</a>
   </footer>
 </body>
 </html>

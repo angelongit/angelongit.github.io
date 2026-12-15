@@ -3,170 +3,262 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Angel Lopez | Electronics and embedded systems</title>
-  <meta name="description" content="Angel Lopez is an Electronic Systems Engineering Technology student at Texas A&amp;M who builds embedded hardware and tests it against measured data.">
+  <title>Angel Lopez | Embedded hardware, firmware and test</title>
+  <meta name="description" content="Angel Lopez studies Electronic Systems Engineering Technology at Texas A&M and builds embedded hardware. Looking for a Summer 2027 internship in Dallas-Fort Worth.">
+  <meta name="theme-color" content="#0b0a0f">
+  <script>document.documentElement.classList.add('booting', 'js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+  <!-- Intro screen. Plays on every visit; any key, click or tap skips it. -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <p class="boot-title">ANGEL LOPEZ</p>
+      <p class="boot-sub">EMBEDDED HARDWARE</p>
+      <div class="boot-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="boot-status" id="boot-status">LOADING</p>
+    </div>
+    <p class="boot-skip">PRESS ANY KEY</p>
+  </div>
+
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">Angel Lopez</a>
-      <nav class="site-nav" aria-label="Main">
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#skills">Skills</a>
-        <a class="nav-link" href="#background">Background</a>
-        <a class="nav-link" href="#contact">Contact</a>
-        <a class="btn btn-primary" href="Angel_Lopez_Resume.pdf">Resume</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Angel Lopez<span class="cursor" aria-hidden="true"></span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
       </nav>
+      <a class="btn btn-sm" href="Angel_Lopez_Resume.pdf">Resume</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <h1>Angel Lopez</h1>
-        <p class="lede">I build embedded hardware and test it against measured data. I study Electronic Systems Engineering Technology at Texas A&amp;M.</p>
-        <p class="seeking">Looking for a full-time Summer 2027 electrical engineering internship in the Dallas-Fort Worth area.</p>
+    <section class="hero wrap" id="top">
+      <div class="hero-text">
+        <p class="eyebrow">Electronic Systems Engineering Technology, Texas A&amp;M</p>
+        <h1>I build embedded hardware and test it against measured data</h1>
+        <p class="lede">My strongest build is a keypad lock box written entirely in ARM assembly. I'm looking for a Summer 2027 internship in hardware, firmware or test in Dallas&#8209;Fort Worth.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="Angel_Lopez_Resume.pdf">Download resume</a>
-          <a class="btn" href="https://github.com/angelongit">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/angelflop">LinkedIn</a>
-          <a class="btn" href="#contact">Contact</a>
+          <a class="btn btn-primary" href="#projects">See my projects</a>
+          <a class="btn" href="mailto:angelflop24@gmail.com">Email me</a>
         </div>
-
-        <figure class="scope">
-          <div class="scope-scroll">
-            <img src="assets/img/spot-trace.svg" width="960" height="420" alt="Two traces from a 41 second recording: gyroscope rate swinging between about minus 150 and plus 150 degrees per second, and swept angle rising and falling ten times, once per curl.">
-          </div>
-          <figcaption>A set of 10 dumbbell curls as recorded by <a href="spot.html">Spot</a>, my rep counter, at 100 samples per second. Each swing in the lower trace is one rep. This is raw data from the project repository.</figcaption>
-        </figure>
       </div>
+
+      <figure class="lcd-figure">
+        <div class="lcd" role="img" aria-label="A 16 by 2 character LCD reading: Hi, I'm Angel. ESET at TAMU, class of 2028.">
+          <div class="lcd-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="lcd-bezel">
+            <div class="lcd-glass" id="lcd" data-line1="HI, I'M ANGEL" data-line2="ESET @ TAMU '28"></div>
+          </div>
+          <span class="lcd-silk" aria-hidden="true">1602A</span>
+        </div>
+        <figcaption>The same kind of 16x2 HD44780 display I drove from ARM assembly in VaultLink</figcaption>
+      </figure>
     </section>
 
-    <section class="section" id="projects">
-      <div class="wrap">
+    <section class="section wrap" id="projects">
+      <div class="section-head">
         <h2>Projects</h2>
+        <p>Two course builds I can walk you through line by line, and one hackathon side quest</p>
+      </div>
 
-        <article class="project">
-          <div>
-            <span class="status wip">In progress</span>
-            <h3><a href="spot.html">Spot</a></h3>
-            <p class="kind">Equipment-mounted gym rep counter. Personal project, started October 2026.</p>
-            <p>A small motion-sensing pod that mounts on the end of a dumbbell and counts reps from how the weight moves, built because my fitness watch kept miscounting.</p>
-            <ul>
-              <li>Seeed XIAO nRF52840 Sense streaming 6-axis IMU data over I2C at 100 Hz, logged through UART to a Python tool.</li>
-              <li>Counting errors cut from 6 to 2 across 50 labeled dumbbell curls in 7 recorded sets, by adding a swept-angle check that rejects handling motion.</li>
-              <li>Every requirement has a number and a pass or fail test, scored against video.</li>
-            </ul>
-            <div class="actions">
-              <a class="btn btn-primary" href="spot.html">Read the Spot write-up</a>
-              <a class="btn" href="https://github.com/angelongit/spot">Code on GitHub</a>
-            </div>
+      <article class="feature">
+        <figure class="feature-media">
+          <img src="assets/img/vaultlink-pin.jpg" width="900" height="1200" alt="VaultLink on the bench at night: an STM32 Nucleo board with red status lights, a nest of jumper wires, and a blue 16x2 LCD reading PIN with a blinking cursor." loading="lazy">
+        </figure>
+        <div class="feature-body">
+          <p class="meta">ESET 349, Microcontroller Architecture · Team of 2 · Fall 2026</p>
+          <h3>VaultLink <span class="tag">Complete</span></h3>
+          <p>A keypad lock box on an STM32F401RE, written entirely in ARM assembly and demoed working in the lab on December 3, 2026.</p>
+          <ul class="ticks">
+            <li>Owner and user PINs, an owner menu to add and delete users, and a lockout after 3 wrong PINs</li>
+            <li>16x2 LCD driver written as assembly subroutines, a servo latch on TIM3 PWM, a buzzer on TIM2 and auto re-lock timed by SysTick</li>
+            <li>Phone alerts for every unlock, lock and lockout through an ESP-01 over USART1. The lock still works with Wi-Fi down</li>
+            <li>58 design decisions logged with the reasoning behind each one</li>
+          </ul>
+          <div class="note">
+            <p class="note-label">Bench note</p>
+            <p>The 30 s lockout measured 40 s on the board. Each delay-loop pass cost 4 cycles, not the 3 we assumed, because a taken branch refills the Cortex-M4 pipeline. We recalibrated to 250 ns per count and measured 30 s.</p>
           </div>
-          <a class="project-figure" href="spot.html">
-            <img src="assets/img/spot-pod-concept.png" width="1280" height="900" alt="Concept sheet for the Spot pod: a hexagonal case about 34 mm across holding the XIAO board and a battery, shown from the top, the side and mounted on the end of a dumbbell.">
-          </a>
+          <div class="actions">
+            <a class="btn btn-primary" href="vaultlink.html">Read the write-up</a>
+            <a class="btn" href="https://github.com/angelongit/VaultLink">Code on GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="cards">
+        <article class="card">
+          <figure class="card-media">
+            <img src="assets/img/pwm-steps.svg" width="720" height="470" alt="Seven square waves, one per speed step, with the high part of each period growing from 0 to 90 percent in 15 percent steps." loading="lazy">
+          </figure>
+          <p class="meta">ESET 219, Digital Electronics · April 2026</p>
+          <h3>PWM motor controller on an FPGA</h3>
+          <p>A DC motor speed controller built from flip-flops, counters and comparators, with no microcontroller, on an Intel DE10-Lite.</p>
+          <ul class="ticks">
+            <li>7-state one-hot Moore machine stepping from 0 to 90% duty in 15% steps on 2 pushbuttons</li>
+            <li>PWM from 74161 counters and 7485 comparators driving an H-bridge, checked in Quartus simulation first</li>
+          </ul>
         </article>
 
-        <article class="project flip">
-          <div>
-            <span class="status wip">In progress, demo the week of November 29</span>
-            <h3><a href="vaultlink.html">VaultLink</a></h3>
-            <p class="kind">Wi-Fi connected keypad lock box. Microcontroller Architecture course project, team of 2.</p>
-            <p>A multi-user electronic lock box on an STM32F401RE, programmed entirely in ARM assembly, that reports unlocks and tamper alarms to a phone.</p>
-            <ul>
-              <li>4x4 keypad, 16x2 LCD and a servo-driven latch around an 8-state lock controller.</li>
-              <li>8 hashed user PINs, a lockout that doubles after 3 wrong entries, and an interrupt-driven tamper alarm.</li>
-              <li>UART link to a Wi-Fi module for phone alerts, built so the lock works fully without it.</li>
-            </ul>
-            <div class="actions">
-              <a class="btn btn-primary" href="vaultlink.html">Read the VaultLink write-up</a>
-              <a class="btn" href="https://github.com/angelongit/VaultLink">Code on GitHub</a>
-            </div>
+        <article class="card card-pengbit">
+          <div class="card-media sprite-stage">
+            <span class="sprite" role="img" aria-label="Pengbit, a 32 by 32 pixel penguin, in its Sprinter form"></span>
           </div>
-          <a class="project-figure" href="vaultlink.html">
-            <img src="assets/img/vaultlink-block-diagram.png" width="1310" height="826" alt="VaultLink block diagram: a keypad and lid reed switch feed the STM32F401RE, which drives the LCD, servo latch, buzzer and status LEDs, with an ESP-01 Wi-Fi module on a serial port.">
-          </a>
-        </article>
-        <article class="project">
-          <div>
-            <span class="status ok">Completed April 2026</span>
-            <h3>PWM DC motor controller on FPGA</h3>
-            <p class="kind">Digital Electronics course project at Texas A&amp;M.</p>
-            <p>A DC motor speed controller built from flip-flops, counters and comparators, with no microcontroller, and run on an Intel DE10-Lite FPGA.</p>
-            <ul>
-              <li>7-state one-hot Moore state machine from 7 D flip-flops and gate-level logic, stepping motor speed from 0% to 90% duty cycle in 15% increments with 2 pushbuttons.</li>
-              <li>PWM generator from 74161 counters and 7485 magnitude comparators driving an external H-bridge, with a 50 to 100 kHz clock divider and a 2-digit 7-segment speed display.</li>
-              <li>State transitions verified in Quartus waveform simulation, then all 7 speeds and a 2-button full-speed override demonstrated on a DC motor.</li>
-            </ul>
-          </div>
-          <div class="project-figure">
-            <img src="assets/img/pwm-steps.svg" width="720" height="470" alt="Seven square waves, one per speed step, with the high portion of each period growing from 0 percent to 90 percent in 15 percent steps.">
+          <p class="meta">tidalByte 26 hackathon · Texas A&amp;M · November 2026</p>
+          <h3>Pengbit <span class="tag tag-quiet">Side quest</span></h3>
+          <p>A pixel penguin that grows when you move and shivers when you sit too long, fed by a phone's accelerometer and a webcam posture check. Built with Claude Code over a hackathon weekend. My part was the pet's rules and the prompts behind Professor Liveoak, its AI coach.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/angelongit/pengbit">Code on GitHub</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="skills">
-      <div class="wrap">
+    <section class="section wrap" id="skills">
+      <div class="section-head">
         <h2>Skills</h2>
-        <table class="spec">
-          <tr><th scope="row">Electrical</th><td>Circuit analysis, circuit testing and troubleshooting, digital logic design, PWM motor control, breadboard prototyping, schematic reading</td></tr>
-          <tr><th scope="row">Lab equipment</th><td>Oscilloscope, waveform generator, digital multimeter, DC power supply, spectrum analyzer</td></tr>
-          <tr><th scope="row">Programming</th><td>C, Python, ARM assembly, VHDL, MATLAB, Arduino</td></tr>
-          <tr><th scope="row">Embedded</th><td>STM32, Nordic nRF52840, ESP32, I2C, UART, GPIO, timers, interrupts</td></tr>
-          <tr><th scope="row">Tools</th><td>Intel Quartus Prime, ModelSim, Multisim, LTspice, KiCad, Keil uVision, Git, Minitab</td></tr>
-          <tr><th scope="row">Certification</th><td>Six Sigma Yellow Belt, expected December 2026</td></tr>
-          <tr><th scope="row">Languages</th><td>English and Spanish, both fluent</td></tr>
-        </table>
+        <p>What I have used on real projects, not just read about</p>
       </div>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>C, Python, ARM assembly, VHDL, Arduino</dd></div>
+        <div><dt>Microcontrollers</dt><dd>STM32F401RE, Seeed XIAO nRF52840, ESP-01 (ESP8266)</dd></div>
+        <div><dt>Peripherals</dt><dd>GPIO, timer PWM, SysTick, USART</dd></div>
+        <div><dt>Bench</dt><dd>Oscilloscope, function generator, DMM, bench supply</dd></div>
+        <div><dt>Tools</dt><dd>Keil uVision, Quartus Prime, LTspice, Git and GitHub, KiCad (learning)</dd></div>
+        <div><dt>Quality</dt><dd>Six Sigma Yellow Belt, December 2026</dd></div>
+      </dl>
     </section>
 
-    <section class="section" id="background">
-      <div class="wrap">
-        <h2>Background</h2>
-        <div class="two">
-          <div class="entry">
-            <h3>Texas A&amp;M University</h3>
-            <p class="meta">B.S. in Electronic Systems Engineering Technology, expected December 2028</p>
-            <ul>
-              <li>GPA 3.53 out of 4.0</li>
-              <li>Coursework includes circuit analysis, analog and digital electronics, microcontroller architecture, embedded systems development in C, and Six Sigma and applied statistics.</li>
-              <li>Member of the Society of Hispanic Professional Engineers since August 2026.</li>
-            </ul>
-          </div>
-          <div class="entry">
-            <h3>H-E-B</h3>
-            <p class="meta">Personal Shopper in Burleson, TX, summers and academic breaks since August 2023</p>
-            <ul>
-              <li>Fulfilled curbside and delivery orders at an average of 170 units per hour under strict pickup deadlines, with item selection accuracy above 99%.</li>
-              <li>Ranked in the store's top 10 personal shoppers by pick rate and trained new hires on order picking.</li>
+    <section class="section wrap" id="about">
+      <div class="section-head">
+        <h2>About me</h2>
+        <p>The person behind the breadboard</p>
+      </div>
+
+      <div class="about">
+        <div class="party">
+          <!-- Photo slot: replace the placeholder div with
+               <img src="assets/img/angel.jpg" alt="Angel Lopez" width="480" height="600"> -->
+          <div class="portrait portrait-photo" aria-hidden="true"><span>AL</span></div>
+          <!-- Pixel avatar slot: same idea, with image-rendering: pixelated already set -->
+          <div class="portrait portrait-pixel" aria-hidden="true"><span>P1</span></div>
+        </div>
+
+        <div class="status">
+          <dl class="status-rows">
+            <div><dt>NAME</dt><dd>Angel Lopez</dd></div>
+            <div><dt>CLASS</dt><dd>Hardware engineer, in training</dd></div>
+            <div><dt>HOME</dt><dd>Fort Worth, TX</dd></div>
+            <div><dt>GUILD</dt><dd>Society of Hispanic Professional Engineers</dd></div>
+            <div><dt>SPEAKS</dt><dd>English, Spanish</dd></div>
+            <div><dt>QUEST</dt><dd>Summer 2027 internship, DFW</dd></div>
+          </dl>
+          <div class="status-menu">
+            <p class="status-label">OFF THE CLOCK</p>
+            <ul class="menu">
+              <li tabindex="0">Lifting</li>
+              <li tabindex="0">Running</li>
+              <li tabindex="0">Soccer</li>
+              <li tabindex="0">Building PCs</li>
             </ul>
           </div>
         </div>
       </div>
+
+      <div class="about-split">
+        <div>
+          <h3 class="sub-head">Four favorites</h3>
+          <ul class="faves">
+            <li class="fave fave-mood" tabindex="0">
+              <div class="fave-inner">
+                <div class="fave-front"><span class="fave-title">In the Mood for Love</span></div>
+                <div class="fave-back"><span>2000</span><span>Wong Kar-wai</span></div>
+              </div>
+            </li>
+            <li class="fave fave-punch" tabindex="0">
+              <div class="fave-inner">
+                <div class="fave-front"><span class="fave-title">Punch-Drunk Love</span></div>
+                <div class="fave-back"><span>2002</span><span>Paul Thomas Anderson</span></div>
+              </div>
+            </li>
+            <li class="fave fave-kiki" tabindex="0">
+              <div class="fave-inner">
+                <div class="fave-front"><span class="fave-title">Kiki's Delivery Service</span></div>
+                <div class="fave-back"><span>1989</span><span>Hayao Miyazaki</span></div>
+              </div>
+            </li>
+            <li class="fave fave-scream" tabindex="0">
+              <div class="fave-inner">
+                <div class="fave-front"><span class="fave-title">Scream</span></div>
+                <div class="fave-back"><span>1996</span><span>Wes Craven</span></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="sub-head">On repeat</h3>
+          <p class="sub-copy">Mostly hip-hop and jazz</p>
+          <!-- Now playing: paste any Spotify share link (track, album or playlist) into data-spotify -->
+          <iframe class="spotify" data-spotify="https://open.spotify.com/album/7ycBtnsMtyVbbwTfJwRjSP"
+            title="Spotify player" width="100%" height="152" loading="lazy"
+            allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="contact">
-      <div class="wrap">
-        <h2>Contact</h2>
-        <p>The best way to reach me is email. I'm based in Fort Worth, TX, and available full time in summer 2027.</p>
-        <ul class="contact-list">
-          <li><span>Email</span> <a href="mailto:angelflop24@gmail.com">angelflop24@gmail.com</a></li>
-          <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/angelflop">linkedin.com/in/angelflop</a></li>
-          <li><span>GitHub</span> <a href="https://github.com/angelongit">github.com/angelongit</a></li>
-        </ul>
+    <section class="section wrap" id="background">
+      <div class="section-head">
+        <h2>Background</h2>
+      </div>
+      <div class="timeline">
+        <article class="entry">
+          <p class="meta">Expected December 2028</p>
+          <h3>Texas A&amp;M University</h3>
+          <p>B.S. in Electronic Systems Engineering Technology · GPA 3.53</p>
+          <ul class="ticks">
+            <li>Done: Embedded Systems Development in C, Microcontroller Architecture, Digital Electronics, Six Sigma and applied statistics</li>
+            <li>Spring 2027: Analog Electronics, Embedded Systems Software</li>
+            <li>Member of the Society of Hispanic Professional Engineers since August 2026</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <p class="meta">Summers and breaks since August 2023</p>
+          <h3>H-E-B, Personal Shopper</h3>
+          <p>Burleson, TX</p>
+          <ul class="ticks">
+            <li>Pick about 170 units per hour against curbside and delivery deadlines, consistently in the store's top 10</li>
+            <li>Train new hires on order picking</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap contact" id="contact">
+      <h2>Let's talk</h2>
+      <p class="lede">Email is the fastest way to reach me. I'm in Fort Worth and available full time in summer 2027.</p>
+      <a class="contact-mail" href="mailto:angelflop24@gmail.com">angelflop24@gmail.com</a>
+      <div class="actions">
+        <a class="btn" href="https://www.linkedin.com/in/angelflop">LinkedIn</a>
+        <a class="btn" href="https://github.com/angelongit">GitHub</a>
+        <a class="btn" href="Angel_Lopez_Resume.pdf">Resume</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">Angel Lopez, 2026. Built as plain HTML and CSS, hosted on GitHub Pages.</div>
+  <footer class="footer wrap">
+    <span>Angel Lopez, 2026</span>
+    <span>Plain HTML, CSS and a little JavaScript</span>
   </footer>
+
+  <script src="assets/site.js"></script>
 </body>
 </html>

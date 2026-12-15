@@ -1,15 +1,20 @@
 # angelongit.github.io
 
-Portfolio site for Angel Lopez. Plain HTML and CSS.
+Portfolio site for Angel Lopez. Plain HTML, CSS and a little JavaScript, served by GitHub Pages from `main`.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page: intro, projects, skills, background, contact |
-| `spot.html` | Spot project page |
+| `index.html` | Home page: intro screen, hero, projects, skills, about, background, contact |
 | `vaultlink.html` | VaultLink project page |
 | `assets/style.css` | One stylesheet for every page |
+| `assets/site.js` | Intro screen, hero LCD text, Spotify embed, favorites animation |
 | `assets/img/` | Images |
-| `Angel_Lopez_Resume.pdf` | Resume linked from the Resume buttons |
+| `Angel_Lopez_Resume.pdf` | Resume linked from the Resume buttons. Never put a phone number in it |
 
+## Quick edits
+
+- **Song on repeat:** in `index.html`, paste any Spotify share link into `data-spotify="..."`.
+- **Hero LCD text:** `data-line1` and `data-line2` on `#lcd`, 16 characters per line at most.
+- **Photo and pixel avatar:** replace the placeholder `<div>`s marked in the About section with `<img>` tags.
